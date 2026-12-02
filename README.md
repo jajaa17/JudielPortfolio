@@ -28,7 +28,8 @@ JudielPortfolio/
 │   ├── items.js              # GET  /api/items        → published items (edge-cached 60s)
 │   └── admin/
 │       ├── me.js             # GET  /api/admin/me     → 200 only for admins
-│       └── items.js          # GET/POST/PUT/DELETE/PATCH (admin CRUD + reorder)
+│       ├── items.js          # GET/POST/PUT/DELETE/PATCH (admin CRUD + reorder)
+│       └── settings.js       # GET/PUT site settings (toggles, hero, about, contact…)
 ├── lib/                      # Shared server code (not routes)
 │   ├── supabase.js           # clients + requireAdmin()
 │   └── validate.js           # input validation, https-only links
@@ -49,7 +50,8 @@ JudielPortfolio/
 ├── supabase/
 │   ├── schema.sql            # Tables + RLS policies
 │   ├── seed.sql              # Starter content (optional)
-│   └── update-wireframes.sql # Swaps in the Nexus wireframes on an existing database
+│   ├── update-wireframes.sql # Swaps in the Nexus wireframes on an existing database
+│   └── update-2-settings.sql # Adds site settings (freelance toggle) + editable sections
 ├── .env.example
 ├── .gitignore
 ├── package.json
@@ -95,15 +97,26 @@ git push
 
 ## Managing content
 
-Sign in with the shield icon in the navbar, then go to `/admin`.
+Sign in with the shield icon in the navbar, then go to `/admin`. Everything on the page is editable there, and only by an admin.
+
+**Site settings tab:** availability toggles (full-time and freelance), hero text, About and stats, the experience heading, the Nexus case-study text and links, the private-repo toggle, UX notes, and contact details.
+
+**Content tab:**
 
 | Kind | Shows up in | Tips |
 |---|---|---|
+| `project` | More projects | The first one is the featured card. "- " lines become bullets. Tag = tech chips (comma-separated). Link = live site, second link = source |
+| `experience` | Experience | Title = role, tag = dates, "- " bullet per line |
+| `skill` | Skills | Title = group, description = comma-separated skills |
+| `education` | Education | Title = degree, description = school, tag = dates |
+| `certification` | Certifications | Title = certificate, description = issuer, tag = date |
 | `feature` | Case study → Features | `tag` becomes a filter chip (Security, UI/UX…) |
 | `module` | Case study → Core modules | |
 | `changelog` | Case study → Changelog | Put the version in `tag` (v1.2) |
-| `wireframe` | Design → Wireframes | `image_url` = `/assets/wireframes/x.png`, `tag` = Low-fi / High-fi |
+| `wireframe` | Design → Wireframes | `image_url` = `/assets/wireframes/x.svg`, `tag` = Low-fi / Mobile / User flow / High-fi |
 | `figma` | Design → Figma embed | `link_url` = Figma share link; the first one is embedded |
+
+Changes show on the public page within about a minute (edge cache).
 
 Wireframes and screenshots go in `public/assets/…` and are committed to GitHub. That keeps them off Supabase Storage and bandwidth, so they don't count against the free-plan limits.
 
@@ -117,7 +130,8 @@ Wireframes and screenshots go in `public/assets/…` and are committed to GitHub
 
 - [x] Public sign-ups disabled in Supabase
 - [x] `admins` table has no write policies (only the SQL Editor can add admins)
-- [x] RLS on every table; anonymous visitors can only read published rows
+- [x] RLS on every table; anonymous visitors can only read published rows and the site settings
+- [x] Settings are validated against a fixed list of keys, types and lengths on the server
 - [x] API verifies the token with Supabase Auth and checks `is_admin()` before any write
 - [x] Writes run as the signed-in user, so RLS applies on the server too
 - [x] Links are limited to `https://` or site-relative paths; all output is HTML-escaped

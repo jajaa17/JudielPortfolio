@@ -5,14 +5,17 @@ document.getElementById('year').textContent = new Date().getFullYear();
 document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
 
 // ---------- Load data (API first, static fallback if Supabase is down/paused) ----------
+// live = true when the data came from Supabase. Then every section follows the
+// database exactly; with the fallback, sections it doesn't cover keep their HTML.
 async function loadItems() {
   try {
     const res = await fetch('/api/items');
     if (!res.ok) throw new Error(res.status);
-    return (await res.json()).items;
+    const { items, settings } = await res.json();
+    return { items, settings, live: true };
   } catch {
     const res = await fetch('/data/fallback.json');
-    return (await res.json()).items;
+    return { items: (await res.json()).items, settings: {}, live: false };
   }
 }
 
@@ -93,6 +96,156 @@ function renderWireframes(items) {
     </div>`;
   }).join('') || emptyNote('Wireframes coming soon.');
   buildFilter('wireFilters', grid, items.map((w) => w.tag || 'Other'));
+}
+
+// ---------- Editable sections ----------
+const chipsHtml = (list) => list.map((c) => `<span class="chip">${esc(c)}</span>`).join('');
+const splitList = (text) => String(text || '').split(',').map((t) => t.trim()).filter(Boolean);
+
+// Plain text → HTML: lines starting with "- " become bullets, other lines paragraphs.
+function rich(text, pClass = '') {
+  const out = []; let list = [];
+  const flush = () => { if (list.length) { out.push(`<ul class="mb-2">${list.join('')}</ul>`); list = []; } };
+  for (const line of String(text || '').split('\n')) {
+    const t = line.trim();
+    if (t.startsWith('- ')) list.push(`<li>${esc(t.slice(2))}</li>`);
+    else { flush(); if (t) out.push(`<p class="${pClass}">${esc(t)}</p>`); }
+  }
+  flush();
+  return out.join('');
+}
+
+function renderExperience(items) {
+  document.getElementById('experienceList').innerHTML = items.map((x, i) => `
+    <div class="timeline-item ${i === items.length - 1 ? 'pb-0' : ''}">
+      <div class="d-flex flex-wrap justify-content-between"><h3 class="h5 mb-1">${esc(x.title)}</h3><span class="small text-muted-2">${esc(x.tag)}</span></div>
+      <div class="text-muted-2">${rich(x.body, 'mb-1')}</div>
+    </div>`).join('');
+}
+
+function projectLinks(p) {
+  const live = safeUrl(p.link_url), src = safeUrl(p.link2_url);
+  if (!live && !src) return '';
+  return `<div class="d-flex flex-wrap gap-2 mt-auto pt-2">
+    ${live ? `<a class="btn btn-sm btn-accent" href="${esc(live)}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i>Live site</a>` : ''}
+    ${src ? `<a class="btn btn-sm btn-outline-light" href="${esc(src)}" target="_blank" rel="noopener"><i class="bi bi-github me-1"></i>Source</a>` : ''}
+  </div>`;
+}
+
+// The first project (by order) is the wide featured card.
+function renderProjects(items) {
+  const [first, ...rest] = items;
+  const col = rest.length % 3 === 0 ? 'col-md-6 col-lg-4' : 'col-md-6 col-lg-3';
+  const img = (p) => safeUrl(p.image_url) ? `<img class="w-100 rounded mb-3" src="${esc(safeUrl(p.image_url))}" alt="${esc(p.title)}" loading="lazy">` : '';
+  const featured = first ? (() => {
+    const paras = rich(String(first.body || '').split('\n').filter((l) => !l.trim().startsWith('- ')).join('\n'), 'small text-muted-2');
+    const bullets = rich(String(first.body || '').split('\n').filter((l) => l.trim().startsWith('- ')).join('\n'));
+    return `<div class="col-12"><div class="card-x"><div class="card-body"><div class="row g-4 align-items-center">
+      <div class="${bullets ? 'col-lg-7' : 'col-12'}">
+        ${img(first)}
+        <span class="badge text-bg-warning mb-2">Featured</span>
+        <h3 class="h5 mb-1">${esc(first.title)}</h3>${paras}
+        <div class="mb-2">${chipsHtml(splitList(first.tag))}</div>${projectLinks(first)}
+      </div>
+      ${bullets ? `<div class="col-lg-5 small text-muted-2">${bullets}</div>` : ''}
+    </div></div></div></div>`;
+  })() : '';
+  document.getElementById('projectsGrid').innerHTML = featured + rest.map((p) => `
+    <div class="${col}"><div class="card-x"><div class="card-body d-flex flex-column">
+      ${img(p)}
+      <h3 class="h6">${esc(p.title)}</h3>
+      <div class="small text-muted-2">${rich(p.body, 'mb-2')}</div>
+      <div>${chipsHtml(splitList(p.tag))}</div>${projectLinks(p)}
+    </div></div></div>`).join('');
+}
+
+const SKILL_ICONS = ['bi-code-slash', 'bi-server', 'bi-vector-pen', 'bi-joystick', 'bi-stars', 'bi-tools'];
+function renderSkills(items) {
+  document.getElementById('skillsGrid').innerHTML = items.map((k, i) => `
+    <div class="col-md-6 col-lg-4"><div class="card-x"><div class="card-body">
+      <h3 class="h6"><i class="bi ${SKILL_ICONS[i % SKILL_ICONS.length]} me-2 text-warning"></i>${esc(k.title)}</h3>
+      ${chipsHtml(splitList(k.body))}
+    </div></div></div>`).join('');
+}
+
+function renderEducation(items) {
+  document.getElementById('educationList').innerHTML = items.map((x, i) => `
+    <div class="timeline-item ${i === items.length - 1 ? 'pb-0' : ''}"><div class="fw-semibold">${esc(x.title)}</div>
+      <div class="small text-muted-2">${esc([x.body, x.tag].filter(Boolean).join(' · '))}</div></div>`).join('');
+}
+
+function renderCerts(items) {
+  document.getElementById('certsGrid').innerHTML = items.map((x) => `
+    <div class="col-sm-6"><div class="card-x"><div class="card-body py-3"><div class="fw-semibold small">${esc(x.title)}</div>
+      <div class="small text-muted-2">${esc([x.body, x.tag].filter(Boolean).join(' · '))}</div></div></div></div>`).join('');
+}
+
+// ---------- Site settings (text, toggles, links) ----------
+function applySettings(st) {
+  const has = (k) => st[k] !== undefined && st[k] !== null;
+
+  document.querySelectorAll('[data-s]').forEach((el) => {
+    const k = el.dataset.s;
+    if (!has(k)) return;
+    if (el.hasAttribute('data-br')) el.innerHTML = esc(st[k]).replace(/\n/g, '<br>');
+    else el.textContent = st[k];
+  });
+
+  document.querySelectorAll('[data-href]').forEach((el) => {
+    const url = safeUrl(st[el.dataset.href]);
+    if (!url) return;
+    el.href = url;
+    if (el.hasAttribute('data-text-url')) el.textContent = url.replace(/^https:\/\//, '').replace(/\/$/, '');
+  });
+
+  if (has('contact_email')) {
+    document.querySelectorAll('[data-mail]').forEach((el) => {
+      const subject = el.dataset.mail ? `?subject=${encodeURIComponent(el.dataset.mail)}` : '';
+      el.href = `mailto:${st.contact_email}${subject}`;
+    });
+  }
+
+  // Availability toggles
+  const work = st.open_to_work !== false, freelance = st.open_to_freelance !== false;
+  document.querySelectorAll('[data-work]').forEach((el) => { el.hidden = !work; });
+  document.querySelectorAll('[data-freelance]').forEach((el) => { el.hidden = !freelance; });
+  document.querySelectorAll('[data-availability]').forEach((el) => { el.hidden = !work && !freelance; });
+
+  // Nexus repo private / public
+  if (has('nexus_repo_private')) {
+    document.querySelectorAll('[data-private-only]').forEach((el) => { el.hidden = !st.nexus_repo_private; });
+  }
+
+  document.querySelectorAll('[data-chips]').forEach((el) => {
+    const k = el.dataset.chips;
+    if (!has(k)) return;
+    el.innerHTML = chipsHtml(splitList(st[k]).slice(0, Number(el.dataset.max) || 99));
+  });
+
+  if (has('about_body')) {
+    document.getElementById('aboutBody').innerHTML = String(st.about_body).split(/\n\s*\n/).map((para) => `<p>${esc(para.trim())}</p>`).join('');
+  }
+
+  if (has('stats')) {
+    document.getElementById('statsGrid').innerHTML = String(st.stats).split('\n').filter((l) => l.includes('|')).map((l) => {
+      const [value, label] = l.split('|').map((t) => t.trim());
+      return `<div class="col-6"><div class="card-x"><div class="card-body"><div class="stat">${esc(value)}</div><div class="small text-muted-2">${esc(label)}</div></div></div></div>`;
+    }).join('');
+  }
+
+  if (has('experience_heading')) {
+    const [company, ...rest] = String(st.experience_heading).split(' · ');
+    document.getElementById('expHeading').innerHTML = `${esc(company)}${rest.length ? ` <span class="text-muted-2 fs-5 fw-normal">· ${esc(rest.join(' · '))}</span>` : ''}`;
+  }
+
+  if (has('ux_notes')) {
+    document.getElementById('uxNotes').innerHTML = String(st.ux_notes).split('\n').filter((l) => l.trim()).map((l) => {
+      const i = l.indexOf(':');
+      return i > 0 && i < 40
+        ? `<li><strong class="text-white">${esc(l.slice(0, i + 1))}</strong>${esc(l.slice(i + 1))}</li>`
+        : `<li>${esc(l)}</li>`;
+    }).join('');
+  }
 }
 
 function emptyNote(text) {
@@ -189,7 +342,13 @@ loginForm.addEventListener('submit', async (e) => {
 if (location.hash === '#admin-login') bootstrap.Modal.getOrCreateInstance(loginModalEl).show();
 
 // ---------- Go ----------
-loadItems().then((items) => {
+loadItems().then(({ items, settings, live }) => {
+  applySettings(settings);
+  const sections = { experience: renderExperience, project: renderProjects, skill: renderSkills, education: renderEducation, certification: renderCerts };
+  for (const [kind, render] of Object.entries(sections)) {
+    const list = byKind(items, kind);
+    if (live || list.length) render(list);
+  }
   renderModules(byKind(items, 'module'));
   renderFeatures(byKind(items, 'feature'));
   renderChangelog(byKind(items, 'changelog'));

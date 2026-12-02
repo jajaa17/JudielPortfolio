@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vercel dev",
-    "check": "node --check lib/supabase.js && node --check lib/validate.js && node --check api/config.js && node --check api/items.js && node --check api/admin/me.js && node --check api/admin/items.js"
+    "check": "node --check lib/supabase.js && node --check lib/validate.js && node --check api/config.js && node --check api/items.js && node --check api/admin/me.js && node --check api/admin/items.js && node --check api/admin/settings.js"
   },
   "engines": {
     "node": ">=20"

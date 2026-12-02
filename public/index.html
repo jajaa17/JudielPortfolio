@@ -49,18 +49,22 @@
       <div class="container">
         <div class="row align-items-center g-4 g-lg-5">
           <div class="col-lg-7">
-            <p class="eyebrow mb-3">Front-End Developer · UI/UX Designer · Game Programmer</p>
-            <h1 class="mb-3">Hi, I'm Judiel.<br>I design it, then I ship it.</h1>
-            <p class="lead text-muted-2 mb-4">IT graduate (FEU Tech, 2026) with 8 months of remote work at a US game studio. I built <strong class="text-white">Nexus Reforged</strong>, a full-stack portal an online gaming community uses every day.</p>
+            <div class="d-flex flex-wrap gap-2 mb-3" data-availability>
+              <span class="status-pill" data-work><span class="dot"></span><span data-s="work_label">Open to full-time remote roles</span></span>
+              <span class="status-pill freelance" data-freelance><span class="dot"></span><span data-s="freelance_label">Available for freelance projects</span></span>
+            </div>
+            <p class="eyebrow mb-3" data-s="hero_eyebrow">Front-End Developer · UI/UX Designer · Game Programmer</p>
+            <h1 class="mb-3" data-s="hero_title" data-br>Hi, I'm Judiel.<br>I design it, then I ship it.</h1>
+            <p class="lead text-muted-2 mb-4" data-s="hero_lead">IT graduate (FEU Tech, 2026) with 8 months of remote work at a US game studio. I built Nexus Reforged, a full-stack portal an online gaming community uses every day.</p>
             <div class="d-flex flex-wrap gap-2 mb-4">
               <a class="btn btn-accent btn-lg" href="#case-study">See the case study <i class="bi bi-arrow-down-short"></i></a>
               <a class="btn btn-outline-light btn-lg" href="/assets/resume/Judiel_Hipolito_Resume.pdf" download><i class="bi bi-download me-1"></i>Download résumé</a>
             </div>
-            <p class="small text-muted-2 mb-0"><i class="bi bi-geo-alt me-1"></i>Antipolo City, Rizal, Philippines · <i class="bi bi-globe2 mx-1"></i>Open to remote work (PH, US and EU hours)</p>
+            <p class="small text-muted-2 mb-0"><i class="bi bi-geo-alt me-1"></i><span data-s="location">Antipolo City, Rizal, Philippines</span> · <i class="bi bi-globe2 mx-1"></i><span data-s="work_hours">Remote · PH, US and EU hours</span></p>
           </div>
           <div class="col-lg-5">
             <div class="card-x overflow-hidden">
-              <img class="w-100 d-block" src="/assets/screenshots/nexus-home.webp" alt="Nexus Reforged home page" width="1600" height="789" style="aspect-ratio:16/8;object-fit:cover">
+              <img class="w-100 d-block" src="/assets/screenshots/nexus-home.webp" alt="Nexus Reforged home page" width="1600" height="789" style="height:auto;aspect-ratio:16/8;object-fit:cover">
               <div class="card-body">
                 <div class="d-flex align-items-center justify-content-between mb-2">
                   <span class="badge badge-live rounded-pill"><i class="bi bi-circle-fill me-1 small"></i>Live</span>
@@ -68,10 +72,10 @@
                 </div>
                 <h2 class="h4 mb-1">Nexus Reforged</h2>
                 <p class="text-muted-2 small mb-3">Command portal for PJSF, a Philippine Arma Reforger community.</p>
-                <div class="mb-3">
+                <div class="mb-3" data-chips="nexus_stack" data-max="6">
                   <span class="chip">Next.js 15</span><span class="chip">React 19</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">Bootstrap 5</span><span class="chip">Vercel</span>
                 </div>
-                <a class="btn btn-sm btn-accent" href="https://nexus-reforged.vercel.app" target="_blank" rel="noopener">Open live site <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+                <a class="btn btn-sm btn-accent" href="https://nexus-reforged.vercel.app" data-href="nexus_live_url" target="_blank" rel="noopener">Open live site <i class="bi bi-box-arrow-up-right ms-1"></i></a>
               </div>
             </div>
           </div>
@@ -85,12 +89,14 @@
         <div class="row g-4 g-lg-5 align-items-center">
           <div class="col-lg-6">
             <p class="eyebrow">About</p>
-            <h2 class="mb-3">Front-end with a designer's eye and a programmer's habits.</h2>
-            <p class="text-muted-2">I started in game development: Unreal Engine 5 Blueprints, Unity and C#. That's where I learned to care about the small details people feel. Now I put that into web apps: Figma first, then responsive, accessible interfaces backed by real data and auth.</p>
-            <p class="text-muted-2 mb-0">I'm comfortable working remotely across time zones, and I pick up new tools quickly.</p>
+            <h2 class="mb-3" data-s="about_title">Front-end with a designer's eye and a programmer's habits.</h2>
+            <div class="text-muted-2" id="aboutBody">
+              <p>I started in game development: Unreal Engine 5 Blueprints, Unity and C#. That's where I learned to care about the small details people feel. Now I put that into web apps: Figma first, then responsive, accessible interfaces backed by real data and auth.</p>
+              <p class="mb-0">I'm comfortable working remotely across time zones, and I pick up new tools quickly.</p>
+            </div>
           </div>
           <div class="col-lg-6">
-            <div class="row g-3 text-center">
+            <div class="row g-3 text-center" id="statsGrid">
               <div class="col-6"><div class="card-x"><div class="card-body"><div class="stat">8 mo</div><div class="small text-muted-2">Remote at a US studio</div></div></div></div>
               <div class="col-6"><div class="card-x"><div class="card-body"><div class="stat">6</div><div class="small text-muted-2">User roles in Nexus RBAC</div></div></div></div>
               <div class="col-6"><div class="card-x"><div class="card-body"><div class="stat">Daily</div><div class="small text-muted-2">Community use in production</div></div></div></div>
@@ -105,8 +111,8 @@
     <section id="experience">
       <div class="container">
         <p class="eyebrow">Experience</p>
-        <h2 class="mb-4">Lamina Studios <span class="text-muted-2 fs-5 fw-normal">· Remote · Spokane, Washington, USA</span></h2>
-        <div class="timeline">
+        <h2 class="mb-4" id="expHeading">Lamina Studios <span class="text-muted-2 fs-5 fw-normal">· Remote · Spokane, Washington, USA</span></h2>
+        <div class="timeline" id="experienceList">
           <div class="timeline-item">
             <div class="d-flex flex-wrap justify-content-between"><h3 class="h5 mb-1">UI/UX Designer Intern</h3><span class="small text-muted-2">Apr 2026 – Jul 2026</span></div>
             <ul class="text-muted-2 mb-0">
@@ -132,19 +138,18 @@
         <div class="row g-4 mb-5">
           <div class="col-lg-7">
             <h2 class="mb-3">Nexus Reforged</h2>
-            <p class="text-muted-2">A full-stack web portal for PJSF (Philippine Joint Strike Force), a Philippine Arma Reforger community partnered with Armchair Operators. It covers an event calendar, operation and training sign-ups, member profiles, the roster and a leaderboard. <strong class="text-white">Creator &amp; lead developer, 2026 – present.</strong></p>
-            <div class="mb-3">
+            <p class="text-muted-2"><span data-s="nexus_intro">A full-stack web portal for PJSF (Philippine Joint Strike Force), a Philippine Arma Reforger community partnered with Armchair Operators. It covers an event calendar, operation and training sign-ups, member profiles, the roster and a leaderboard.</span> <strong class="text-white" data-s="nexus_role">Creator &amp; lead developer, 2026 – present.</strong></p>
+            <div class="mb-3" data-chips="nexus_stack">
               <span class="chip">Next.js 15</span><span class="chip">React 19</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">Bootstrap 5</span><span class="chip">Vercel</span><span class="chip">GitHub Actions</span><span class="chip">Discord webhooks</span>
             </div>
             <div class="d-flex flex-wrap gap-2">
-              <a class="btn btn-accent" href="https://nexus-reforged.vercel.app" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i>Live site</a>
-              <a class="btn btn-outline-light" href="https://github.com/jajaa17/NexusReforged" target="_blank" rel="noopener"
-                 title="This repository is private. Visitors will see a 404 page." data-bs-toggle="tooltip">
-                <i class="bi bi-github me-1"></i>Source <span class="badge badge-private ms-1"><i class="bi bi-lock-fill"></i> Private</span>
+              <a class="btn btn-accent" href="https://nexus-reforged.vercel.app" data-href="nexus_live_url" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i>Live site</a>
+              <a class="btn btn-outline-light" href="https://github.com/jajaa17/NexusReforged" data-href="nexus_repo_url" target="_blank" rel="noopener">
+                <i class="bi bi-github me-1"></i>Source <span class="badge badge-private ms-1" data-private-only><i class="bi bi-lock-fill"></i> Private</span>
               </a>
             </div>
           </div>
-          <div class="col-lg-5">
+          <div class="col-lg-5" data-private-only>
             <div class="card-x" role="note" aria-labelledby="privateRepoTitle">
               <div class="card-body">
                 <div class="d-flex align-items-center gap-2 mb-2">
@@ -347,7 +352,7 @@ export function buildTeaserPayload(event) {
             <div class="card-x">
               <div class="card-body">
                 <h3 class="h6">UX notes</h3>
-                <ul class="small text-muted-2 mb-3">
+                <ul class="small text-muted-2 mb-3" id="uxNotes">
                   <li><strong class="text-white">Layout:</strong> one primary action per screen (Join Now, Slot In), with a clear visual hierarchy so new members aren't lost.</li>
                   <li><strong class="text-white">User flow:</strong> submit → admin approval → teaser → announce. The UI only shows what each role can actually do.</li>
                   <li><strong class="text-white">Responsiveness:</strong> designed at 360px first and scaled up to desktop with the Bootstrap grid.</li>
@@ -372,7 +377,7 @@ export function buildTeaserPayload(event) {
       <div class="container">
         <p class="eyebrow">More projects</p>
         <h2 class="mb-4">Games, mods and tools</h2>
-        <div class="row g-3">
+        <div class="row g-3" id="projectsGrid">
           <div class="col-12"><div class="card-x"><div class="card-body">
             <div class="row g-4 align-items-center">
               <div class="col-lg-7">
@@ -424,7 +429,7 @@ export function buildTeaserPayload(event) {
             <a class="small" href="https://github.com/jajaa17/JudielPortfolio" target="_blank" rel="noopener"><i class="bi bi-github me-1"></i>View source</a>
           </div></div></div>
         </div>
-        <p class="small text-muted-2 mt-3 mb-0">More on <a href="https://github.com/jajaa17" target="_blank" rel="noopener">github.com/jajaa17</a>.</p>
+        <p class="small text-muted-2 mt-3 mb-0">More on <a href="https://github.com/jajaa17" data-href="github_url" data-text-url target="_blank" rel="noopener">github.com/jajaa17</a>.</p>
       </div>
     </section>
 
@@ -433,7 +438,7 @@ export function buildTeaserPayload(event) {
       <div class="container">
         <p class="eyebrow">Skills</p>
         <h2 class="mb-4">Toolbox</h2>
-        <div class="row g-3">
+        <div class="row g-3" id="skillsGrid">
           <div class="col-md-6 col-lg-4"><div class="card-x"><div class="card-body">
             <h3 class="h6"><i class="bi bi-code-slash me-2 text-warning"></i>Web development</h3>
             <span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">HTML &amp; CSS</span><span class="chip">Bootstrap 5</span><span class="chip">REST APIs</span>
@@ -459,14 +464,14 @@ export function buildTeaserPayload(event) {
         <div class="row g-4 mt-4">
           <div class="col-lg-5">
             <h3 class="h5 mb-3">Education</h3>
-            <div class="timeline">
+            <div class="timeline" id="educationList">
               <div class="timeline-item"><div class="fw-semibold">BS in Information Technology</div><div class="small text-muted-2">FEU Institute of Technology, Metro Manila · Aug 2022 – Jul 2026</div></div>
               <div class="timeline-item pb-0"><div class="fw-semibold">Senior High School</div><div class="small text-muted-2">San Beda University–Rizal, Taytay · Aug 2020 – Jun 2022</div></div>
             </div>
           </div>
           <div class="col-lg-7">
             <h3 class="h5 mb-3">Certifications</h3>
-            <div class="row g-2">
+            <div class="row g-2" id="certsGrid">
               <div class="col-sm-6"><div class="card-x"><div class="card-body py-3"><div class="fw-semibold small">Autodesk Maya Certified User</div><div class="small text-muted-2">Certiport · Nov 2025</div></div></div></div>
               <div class="col-sm-6"><div class="card-x"><div class="card-body py-3"><div class="fw-semibold small">PMI Project Management Ready™</div><div class="small text-muted-2">Project Management Institute · Mar 2025</div></div></div></div>
               <div class="col-sm-6"><div class="card-x"><div class="card-body py-3"><div class="fw-semibold small">IT Specialist – Networking</div><div class="small text-muted-2">Certiport · Jul 2024</div></div></div></div>
@@ -481,11 +486,16 @@ export function buildTeaserPayload(event) {
     <section id="contact">
       <div class="container text-center">
         <p class="eyebrow">Contact</p>
-        <h2 class="mb-3">Let's build something.</h2>
-        <p class="text-muted-2 mb-4">Open to remote front-end and UI/UX roles. Fastest reply is by email.</p>
+        <h2 class="mb-3" data-s="contact_title">Let's build something.</h2>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-3" data-availability>
+          <span class="status-pill" data-work><span class="dot"></span><span data-s="work_label">Open to full-time remote roles</span></span>
+          <span class="status-pill freelance" data-freelance><span class="dot"></span><span data-s="freelance_label">Available for freelance projects</span></span>
+        </div>
+        <p class="text-muted-2 mb-4" data-s="contact_body">Fastest reply is by email.</p>
         <div class="d-flex flex-wrap justify-content-center gap-2">
-          <a class="btn btn-accent btn-lg" href="mailto:judielhipolito@gmail.com"><i class="bi bi-envelope me-1"></i>judielhipolito@gmail.com</a>
-          <a class="btn btn-outline-light btn-lg" href="https://github.com/jajaa17" target="_blank" rel="noopener"><i class="bi bi-github me-1"></i>GitHub</a>
+          <a class="btn btn-accent btn-lg" href="mailto:judielhipolito@gmail.com" data-mail><i class="bi bi-envelope me-1"></i><span data-s="contact_email">judielhipolito@gmail.com</span></a>
+          <a class="btn btn-outline-light btn-lg" href="mailto:judielhipolito@gmail.com?subject=Freelance%20project" data-mail="Freelance project" data-freelance><i class="bi bi-briefcase me-1"></i>Start a freelance project</a>
+          <a class="btn btn-outline-light btn-lg" href="https://github.com/jajaa17" data-href="github_url" target="_blank" rel="noopener"><i class="bi bi-github me-1"></i>GitHub</a>
           <a class="btn btn-outline-light btn-lg" href="/assets/resume/Judiel_Hipolito_Resume.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-person me-1"></i>Résumé</a>
         </div>
       </div>

@@ -17,7 +17,7 @@ async function init() {
     $('adminEmail').textContent = me.email;
     $('gate').hidden = true;
     $('app').hidden = false;
-    await refresh();
+    await Promise.all([refresh(), loadSettings()]);
   } catch (err) {
     if (err.status === 401 || err.status === 403) {
       (await getSupabase()).auth.signOut();
@@ -123,10 +123,119 @@ function openForm(item = null) {
   $('f-tag').value = item?.tag || '';
   $('f-image').value = item?.image_url || '';
   $('f-link').value = item?.link_url || '';
+  $('f-link2').value = item?.link2_url || '';
   $('f-published').checked = item ? item.published : true;
+  showHint();
   itemModal.show();
 }
 $('newBtn').addEventListener('click', () => openForm());
+
+// How each field is used, per kind
+const HINTS = {
+  feature: 'Tag = filter chip (Security, UI/UX…).',
+  module: 'Title + short description.',
+  changelog: 'Tag = version (v1.2). Description = what changed.',
+  wireframe: 'Image URL = /assets/wireframes/file.svg. Tag = Low-fi, Mobile, User flow or High-fi. Description = UX note.',
+  figma: 'Link URL = Figma share link. The first one is embedded on the page.',
+  project: 'Description: lines starting with "- " become bullets. Tag = tech chips, comma-separated. Link = live site, second link = source code. The FIRST project in the order is the big featured card.',
+  experience: 'Title = role. Tag = dates. Description = one "- " bullet per line.',
+  skill: 'Title = group name. Description = skills, comma-separated.',
+  education: 'Title = degree. Description = school. Tag = dates.',
+  certification: 'Title = certificate. Description = issuer. Tag = date.',
+};
+function showHint() { $('kindHint').textContent = HINTS[$('f-kind').value] || ''; }
+$('f-kind').addEventListener('change', showHint);
+
+// ---------- Site settings ----------
+// type: bool | text | area | url | email. Saved values override these defaults.
+const SETTINGS_FORM = [
+  ['Availability', [
+    ['open_to_work', 'bool', 'Open to full-time roles', 'Shows the green pill in the hero and contact section.'],
+    ['work_label', 'text', 'Full-time pill text'],
+    ['open_to_freelance', 'bool', 'Open to freelance', 'Shows the gold pill and the "Start a freelance project" button.'],
+    ['freelance_label', 'text', 'Freelance pill text'],
+  ]],
+  ['Hero', [
+    ['hero_eyebrow', 'text', 'Eyebrow'],
+    ['hero_title', 'area', 'Title', 'New line = line break.'],
+    ['hero_lead', 'area', 'Intro paragraph'],
+    ['location', 'text', 'Location'],
+    ['work_hours', 'text', 'Work hours line'],
+  ]],
+  ['About', [
+    ['about_title', 'text', 'Heading'],
+    ['about_body', 'area', 'Body', 'Blank line = new paragraph.'],
+    ['stats', 'area', 'Stats', 'One per line: value | label'],
+  ]],
+  ['Experience', [['experience_heading', 'text', 'Company heading', 'Text after the first " · " is shown muted. Roles are under Content → Experience.']]],
+  ['Nexus Reforged case study', [
+    ['nexus_intro', 'area', 'Intro'],
+    ['nexus_role', 'text', 'Your role'],
+    ['nexus_stack', 'text', 'Tech stack', 'Comma-separated.'],
+    ['nexus_live_url', 'url', 'Live site URL'],
+    ['nexus_repo_url', 'url', 'Repository URL'],
+    ['nexus_repo_private', 'bool', 'Repository is private', 'Shows the Private badge and the private-repo note.'],
+  ]],
+  ['Design', [['ux_notes', 'area', 'UX notes', 'One per line. "Label: text" makes the label bold.']]],
+  ['Contact', [
+    ['contact_title', 'text', 'Heading'],
+    ['contact_body', 'text', 'Line under the heading'],
+    ['contact_email', 'email', 'Email'],
+    ['github_url', 'url', 'GitHub URL'],
+  ]],
+];
+let defaults = {};
+
+async function loadSettings() {
+  try {
+    const [d, saved] = await Promise.all([
+      fetch('/data/settings-default.json').then((r) => r.json()),
+      authFetch('/api/admin/settings'),
+    ]);
+    defaults = d;
+    renderSettings({ ...defaults, ...saved.settings });
+  } catch (err) {
+    showError(err.message);
+  }
+}
+
+function renderSettings(values) {
+  $('settingsFields').innerHTML = SETTINGS_FORM.map(([group, fields]) => `
+    <div class="card-x mb-3"><div class="card-body">
+      <h2 class="h6 mb-3">${esc(group)}</h2>
+      <div class="row g-3">${fields.map(([key, type, label, help]) => {
+        const id = `s-${key}`, v = values[key];
+        const helpHtml = help ? `<div class="form-text">${esc(help)}</div>` : '';
+        if (type === 'bool') return `<div class="col-12"><div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="${id}" data-key="${key}" data-type="bool" ${v ? 'checked' : ''}>
+            <label class="form-check-label fw-semibold" for="${id}">${esc(label)}</label>${helpHtml}</div></div>`;
+        if (type === 'area') return `<div class="col-12"><label class="form-label" for="${id}">${esc(label)}</label>
+            <textarea class="form-control" id="${id}" data-key="${key}" rows="${key === 'hero_title' ? 2 : 4}">${esc(v)}</textarea>${helpHtml}</div>`;
+        return `<div class="col-md-6"><label class="form-label" for="${id}">${esc(label)}</label>
+            <input class="form-control" id="${id}" data-key="${key}" type="${type === 'url' ? 'url' : type === 'email' ? 'email' : 'text'}" value="${esc(v)}">${helpHtml}</div>`;
+      }).join('')}</div>
+    </div></div>`).join('');
+}
+
+$('settingsForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const payload = {};
+  $('settingsFields').querySelectorAll('[data-key]').forEach((el) => {
+    payload[el.dataset.key] = el.dataset.type === 'bool' ? el.checked : el.value;
+  });
+  $('settingsSave').disabled = true;
+  $('settingsStatus').textContent = 'Saving…';
+  try {
+    const { settings } = await authFetch('/api/admin/settings', { method: 'PUT', body: JSON.stringify(payload) });
+    renderSettings({ ...defaults, ...settings });
+    $('settingsStatus').textContent = 'Saved. The public page updates within about a minute.';
+  } catch (err) {
+    $('settingsStatus').textContent = '';
+    showError(err.message);
+  } finally {
+    $('settingsSave').disabled = false;
+  }
+});
 
 $('itemForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -138,6 +247,7 @@ $('itemForm').addEventListener('submit', async (e) => {
     tag: $('f-tag').value,
     image_url: $('f-image').value,
     link_url: $('f-link').value,
+    link2_url: $('f-link2').value,
     published: $('f-published').checked,
   };
   $('saveBtn').disabled = true;

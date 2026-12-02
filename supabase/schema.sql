@@ -116,4 +116,53 @@ create policy "items: admin delete"
   to authenticated
   using ((select public.is_admin()));
 
+-- ---------------------------------------------------------------------
+-- Site settings: one JSON row (availability toggles, hero, about, contact…)
+-- ---------------------------------------------------------------------
+create table if not exists public.site_settings (
+  id         smallint primary key default 1 check (id = 1),
+  data       jsonb not null default $t${}$t$::jsonb,
+  updated_at timestamptz not null default now()
+);
+
+drop trigger if exists site_settings_touch on public.site_settings;
+create trigger site_settings_touch
+  before update on public.site_settings
+  for each row execute function public.touch_updated_at();
+
+alter table public.site_settings enable row level security;
+
+drop policy if exists "settings: public read" on public.site_settings;
+create policy "settings: public read"
+  on public.site_settings for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "settings: admin insert" on public.site_settings;
+create policy "settings: admin insert"
+  on public.site_settings for insert
+  to authenticated
+  with check ((select public.is_admin()));
+
+drop policy if exists "settings: admin update" on public.site_settings;
+create policy "settings: admin update"
+  on public.site_settings for update
+  to authenticated
+  using ((select public.is_admin()))
+  with check ((select public.is_admin()));
+
+insert into public.site_settings (id) values (1) on conflict (id) do nothing;
+
+-- ---------------------------------------------------------------------
+-- More editable sections: projects, experience, skills, education, certs
+-- ---------------------------------------------------------------------
+alter table public.showcase_items add column if not exists link2_url text check (char_length(link2_url) <= 500);
+alter table public.showcase_items drop constraint if exists showcase_items_tag_check;
+alter table public.showcase_items add constraint showcase_items_tag_check check (char_length(tag) <= 200);
+alter table public.showcase_items drop constraint if exists showcase_items_kind_check;
+alter table public.showcase_items add constraint showcase_items_kind_check check (kind in (
+  $t$feature$t$, $t$module$t$, $t$changelog$t$, $t$wireframe$t$, $t$figma$t$,
+  $t$project$t$, $t$experience$t$, $t$skill$t$, $t$education$t$, $t$certification$t$
+));
+
 -- Starter content lives in supabase/seed.sql (run it after this file).
