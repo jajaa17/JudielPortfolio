@@ -7,7 +7,7 @@ export default function handler(req, res) {
     res.setHeader('Allow', 'GET');
     return res.status(405).json({ error: 'Method not allowed.' });
   }
-  res.setHeader('Cache-Control', 'public, max-age=300');
+  res.setHeader('Cache-Control', 'no-store'); // never cache: a wrong URL must not get stuck in browsers
   res.status(200).json({
     url: supabaseUrl() || null,
     anonKey: process.env.SUPABASE_ANON_KEY || null,
