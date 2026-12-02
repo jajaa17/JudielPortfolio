@@ -46,7 +46,9 @@ JudielPortfolio/
 │       ├── wireframes/       # Low-fi / high-fi exports
 │       ├── screenshots/      # Nexus Reforged screenshots
 │       └── img/favicon.svg
-├── supabase/schema.sql       # Tables, RLS policies, seed data
+├── supabase/
+│   ├── schema.sql            # Tables + RLS policies
+│   └── seed.sql              # Starter content (optional)
 ├── .env.example
 ├── .gitignore
 ├── package.json
@@ -57,7 +59,7 @@ JudielPortfolio/
 
 ### 1. Supabase
 1. Create a project at [supabase.com](https://supabase.com) (the free plan allows 2 active projects).
-2. **SQL Editor → New query** → paste `supabase/schema.sql` → **Run**.
+2. **SQL Editor → New query** → paste `supabase/schema.sql` → **Run**. Then open another new query, paste `supabase/seed.sql` → **Run** (starter content, optional).
 3. **Authentication → Sign In / Providers → Email**: turn **off** "Allow new users to sign up". Only you should have an account.
 4. **Authentication → Users → Add user → Create new user**: enter your email and a strong password, and tick *Auto Confirm User*.
 5. Make yourself admin (SQL Editor):

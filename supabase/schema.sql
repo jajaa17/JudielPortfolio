@@ -116,26 +116,4 @@ create policy "items: admin delete"
   to authenticated
   using ((select public.is_admin()));
 
--- ---------------------------------------------------------------------
--- 4. Starter content (edit freely later from /admin).
---    Only inserts if the table is empty.
--- ---------------------------------------------------------------------
-insert into public.showcase_items (kind, title, body, tag, image_url, link_url, sort_order)
-select * from (values
-  ('feature',   'Operation lifecycle',      'Curators submit ops, admins approve, then a no-ping Discord teaser goes out. Slot-ins stay closed until an admin announces, so nobody gets pinged by accident.', 'Workflow', null, null, 10),
-  ('feature',   'Role-based access',        'Six user roles with server-side checks and approval workflows. Supabase RLS decides what each role can read and change; the UI only mirrors it.', 'Security', null, null, 20),
-  ('feature',   'Secure sign-in',           'bcrypt password hashing, JWT sessions, rate limiting and optional 2FA.', 'Security', null, null, 30),
-  ('feature',   'Slotting & private intel', 'Players slot into enabled fireteams. The server password is only shown to players slotted into that op.', 'Security', null, null, 40),
-  ('feature',   'Discord automation',       'Teaser, announce, reminder and operation-complete posts via webhooks, with scheduled reminders from Supabase cron jobs.', 'Integrations', null, null, 50),
-  ('feature',   'Notifications & export',   'Email notifications over SMTP; roster export to CSV and Google Sheets for S2 admins.', 'Integrations', null, null, 60),
-  ('feature',   'Nightly encrypted backups','GitHub Actions dumps and encrypts the database every night.', 'DevOps', null, null, 70),
-  ('feature',   'Mobile-first UI',          'Bootstrap 5 layouts built mobile-first and kept lightweight so pages load fast on phones.', 'UI/UX', null, null, 80),
-  ('module',    'Event calendar & ops',     'Event calendar with operation and training sign-ups: create, approve, announce, cancel and complete.', null, null, null, 10),
-  ('module',    'Member profiles',          'Profiles, approval queue for new sign-ups and role management.', null, null, null, 20),
-  ('module',    'Roster & leaderboard',     'Unit roster, billets org chart and a leaderboard.', null, null, null, 30),
-  ('changelog', 'Initial launch',           'Ops, trainings, slotting and Discord announcements live for the unit.', 'v1.0', null, null, 10),
-  ('wireframe', 'Home — low fidelity',      'Hero first: unit name, one primary CTA (Join Now) and sign-in. Everything else sits below the fold.', 'Low-fi',  '/assets/wireframes/home-lofi.svg', null, 10),
-  ('wireframe', 'Home — high fidelity',     'Same structure with the unit theme applied. Contrast checked against WCAG AA; CTA keeps the strongest colour.', 'High-fi', '/assets/wireframes/home-hifi.svg', null, 20),
-  ('figma',     'NexusReforged UI kit',     'Paste your Figma share link in /admin to embed the file here.', 'Figma', null, null, 10)
-) as seed(kind, title, body, tag, image_url, link_url, sort_order)
-where not exists (select 1 from public.showcase_items);
+-- Starter content lives in supabase/seed.sql (run it after this file).
