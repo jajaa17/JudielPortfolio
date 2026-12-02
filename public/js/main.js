@@ -131,14 +131,27 @@ function openWire(img) {
   big.alt = img.alt;
   wireModal.show();
 }
-document.getElementById('wireGrid').addEventListener('click', (e) => {
+document.addEventListener('click', (e) => {
   const img = e.target.closest('[data-wire-title]');
   if (img) openWire(img);
 });
-document.getElementById('wireGrid').addEventListener('keydown', (e) => {
-  const img = e.target.closest('[data-wire-title]');
+document.addEventListener('keydown', (e) => {
+  const img = e.target.closest?.('[data-wire-title]');
   if (img && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openWire(img); }
 });
+
+// ---------- Code highlighting (loaded only when the snippets scroll into view) ----------
+const snippets = document.getElementById('snippets');
+new IntersectionObserver(async (entries, obs) => {
+  if (!entries.some((en) => en.isIntersecting)) return;
+  obs.disconnect();
+  try {
+    const base = 'https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.10.0/es/';
+    const [{ default: hljs }, { default: js }] = await Promise.all([import(base + 'core.min.js'), import(base + 'languages/javascript.min.js')]);
+    hljs.registerLanguage('javascript', js);
+    snippets.querySelectorAll('pre code').forEach((el) => hljs.highlightElement(el));
+  } catch { /* plain code is fine */ }
+}, { rootMargin: '200px' }).observe(snippets);
 
 // ---------- Admin login ----------
 const loginModalEl = document.getElementById('loginModal');

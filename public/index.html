@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.10.0/styles/github-dark.min.css" rel="stylesheet">
   <link href="/css/styles.css" rel="stylesheet">
 </head>
 <body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="80">
@@ -58,7 +59,8 @@
             <p class="small text-muted-2 mb-0"><i class="bi bi-geo-alt me-1"></i>Antipolo City, Rizal, Philippines · <i class="bi bi-globe2 mx-1"></i>Open to remote work (PH, US and EU hours)</p>
           </div>
           <div class="col-lg-5">
-            <div class="card-x">
+            <div class="card-x overflow-hidden">
+              <img class="w-100 d-block" src="/assets/screenshots/nexus-home.webp" alt="Nexus Reforged home page" width="1600" height="789" style="aspect-ratio:16/8;object-fit:cover">
               <div class="card-body">
                 <div class="d-flex align-items-center justify-content-between mb-2">
                   <span class="badge badge-live rounded-pill"><i class="bi bi-circle-fill me-1 small"></i>Live</span>
@@ -153,12 +155,53 @@
                 <ul class="small text-muted-2 mb-3">
                   <li>The architecture and the security model</li>
                   <li>A feature breakdown you can filter</li>
+                  <li>Screenshots and real code excerpts</li>
                   <li>Figma files and wireframes, low-fi to high-fi</li>
                   <li>The live site itself</li>
                 </ul>
                 <a class="small" href="#contact">Ask me for a code walkthrough on a call <i class="bi bi-arrow-right"></i></a>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Screenshots of the live site (static, from /public/assets/screenshots) -->
+        <h3 class="h5 mb-3">Screenshots</h3>
+        <div class="row g-3 mb-5" id="shotGrid">
+          <div class="col-md-6 col-lg-4">
+            <figure class="card-x overflow-hidden mb-0">
+              <img class="wire-thumb" src="/assets/screenshots/nexus-home.webp" alt="Nexus Reforged: Home" loading="lazy" width="1600" height="800"
+                   data-wire-title="Home" data-wire-note="Hero with the PJSF × AO branding, an admin-editable photo slideshow and live stats." tabindex="0" role="button">
+              <figcaption class="card-body py-3"><div class="fw-semibold small">Home</div><div class="small text-muted-2">Hero with the PJSF × AO branding, an admin-editable photo slideshow and live stats.</div></figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <figure class="card-x overflow-hidden mb-0">
+              <img class="wire-thumb" src="/assets/screenshots/nexus-partnership.webp" alt="Nexus Reforged: Balikatan partnership" loading="lazy" width="1600" height="800"
+                   data-wire-title="Balikatan partnership" data-wire-note="Joint PJSF × Armchair Operators section with Join Now and Discord calls to action." tabindex="0" role="button">
+              <figcaption class="card-body py-3"><div class="fw-semibold small">Balikatan partnership</div><div class="small text-muted-2">Joint PJSF × Armchair Operators section with Join Now and Discord calls to action.</div></figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <figure class="card-x overflow-hidden mb-0">
+              <img class="wire-thumb" src="/assets/screenshots/nexus-schedule.webp" alt="Nexus Reforged: Battle rhythm & roadmap" loading="lazy" width="1600" height="800"
+                   data-wire-title="Battle rhythm & roadmap" data-wire-note="Weekly schedule with a time-zone switcher, plus admin-editable history and roadmap milestones." tabindex="0" role="button">
+              <figcaption class="card-body py-3"><div class="fw-semibold small">Battle rhythm & roadmap</div><div class="small text-muted-2">Weekly schedule with a time-zone switcher, plus admin-editable history and roadmap milestones.</div></figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <figure class="card-x overflow-hidden mb-0">
+              <img class="wire-thumb" src="/assets/screenshots/nexus-deployment.webp" alt="Nexus Reforged: Public server & next deployment" loading="lazy" width="1600" height="800"
+                   data-wire-title="Public server & next deployment" data-wire-note="24/7 server card and a live next-op card with a status timer and Slot In." tabindex="0" role="button">
+              <figcaption class="card-body py-3"><div class="fw-semibold small">Public server & next deployment</div><div class="small text-muted-2">24/7 server card and a live next-op card with a status timer and Slot In.</div></figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <figure class="card-x overflow-hidden mb-0">
+              <img class="wire-thumb" src="/assets/screenshots/nexus-trailer.webp" alt="Nexus Reforged: Trailer" loading="lazy" width="1600" height="800"
+                   data-wire-title="Trailer" data-wire-note="Unit trailer section; admins can swap the video without a redeploy." tabindex="0" role="button">
+              <figcaption class="card-body py-3"><div class="fw-semibold small">Trailer</div><div class="small text-muted-2">Unit trailer section; admins can swap the video without a redeploy.</div></figcaption>
+            </figure>
           </div>
         </div>
 
@@ -187,6 +230,102 @@
           <div class="col-6 col-lg-3"><div class="arch-node py-2"><i class="bi bi-envelope fs-5"></i><div class="small">SMTP email</div></div></div>
           <div class="col-6 col-lg-3"><div class="arch-node py-2"><i class="bi bi-table fs-5"></i><div class="small">CSV + Google Sheets export</div></div></div>
           <div class="col-6 col-lg-3"><div class="arch-node py-2"><i class="bi bi-shield-check fs-5"></i><div class="small">Nightly encrypted backups (GitHub Actions)</div></div></div>
+        </div>
+
+        <!-- Code snippets (static excerpts from the NexusReforged source) -->
+        <h3 class="h5 mb-2">From the source</h3>
+        <p class="small text-muted-2 mb-3">Short, unedited excerpts. Secrets live in environment variables, so none appear here.</p>
+        <ul class="nav nav-pills filter-group mb-3" id="snippetTabs" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="snip-pw-tab" data-bs-toggle="pill" data-bs-target="#snip-pw" type="button" role="tab" aria-controls="snip-pw" aria-selected="true">Private intel</button></li><li class="nav-item" role="presentation"><button class="nav-link" id="snip-session-tab" data-bs-toggle="pill" data-bs-target="#snip-session" type="button" role="tab" aria-controls="snip-session" aria-selected="false">Session lifetimes</button></li><li class="nav-item" role="presentation"><button class="nav-link" id="snip-lockout-tab" data-bs-toggle="pill" data-bs-target="#snip-lockout" type="button" role="tab" aria-controls="snip-lockout" aria-selected="false">Account lockout</button></li><li class="nav-item" role="presentation"><button class="nav-link" id="snip-discord-tab" data-bs-toggle="pill" data-bs-target="#snip-discord" type="button" role="tab" aria-controls="snip-discord" aria-selected="false">Discord teaser</button></li>
+        </ul>
+        <div class="tab-content mb-5" id="snippets">
+          <div class="tab-pane fade show active" id="snip-pw" role="tabpanel" aria-labelledby="snip-pw-tab" tabindex="0">
+            <p class="small text-muted-2 mb-2">The server password is stripped from every response unless the viewer is slotted into that op or can edit it. The response is also marked uncacheable, so a CDN never serves one player&#x27;s password to another.</p>
+            <div class="code-card"><div class="code-head"><i class="bi bi-file-earmark-code me-1"></i>app/api/events/[id]/route.js</div><pre><code class="language-javascript">  // The server password is only revealed to slotted players and to people who can edit the event.
+  const editable = !!user &amp;&amp; canEdit(user, event);
+  const slotted = !!user &amp;&amp; slots.some((s) =&gt; s.assigned_user_id === user.id);
+  const { server_password, created_by, collaborators, ...publicEvent } = event;
+  // …
+  // Personalised (may contain the server password): never let a browser or CDN cache it.
+  const res = json({
+    event: {
+      ...publicEvent,
+      server_password: slotted || editable ? server_password : null,
+      has_password: !!server_password,</code></pre></div>
+          </div><div class="tab-pane fade" id="snip-session" role="tabpanel" aria-labelledby="snip-session-tab" tabindex="0">
+            <p class="small text-muted-2 mb-2">JWT sessions with an idle timeout and a hard cap. Admin accounts get shorter sessions because they hold more power.</p>
+            <div class="code-card"><div class="code-head"><i class="bi bi-file-earmark-code me-1"></i>lib/sessionToken.js</div><pre><code class="language-javascript">const HOUR = 60 * 60;
+const DAY = 24 * HOUR;
+export const IDLE_SECONDS = 12 * HOUR; // signed out after 12 hours without using the site
+export const MEMBER_MAX_SECONDS = 30 * DAY; // never longer than this after signing in (and &quot;keep me signed in&quot;)
+export const ADMIN_MAX_SECONDS = 7 * DAY; // admin accounts hold more power, so their sessions are shorter
+export const RENEW_AFTER_SECONDS = HOUR; // an active session gets a fresh cookie at most once an hour
+
+export const maxSeconds = (admin) =&gt; (admin ? ADMIN_MAX_SECONDS : MEMBER_MAX_SECONDS);
+
+// When a session cookie should expire: 12 hours from now (or the whole limit with &quot;keep me signed in&quot;),
+// but never past the limit counted from the original sign-in.
+export function expiryFor({ at, rm, ad }, nowMs = Date.now()) {
+  const max = maxSeconds(!!ad);
+  const end = Math.floor(at / 1000) + max;
+  const idle = rm ? max : IDLE_SECONDS;
+  return Math.min(Math.floor(nowMs / 1000) + idle, end);</code></pre></div>
+          </div><div class="tab-pane fade" id="snip-lockout" role="tabpanel" aria-labelledby="snip-lockout-tab" tabindex="0">
+            <p class="small text-muted-2 mb-2">Failed sign-ins are counted in Postgres rather than in memory, so the lockout holds across every serverless instance.</p>
+            <div class="code-card"><div class="code-head"><i class="bi bi-file-earmark-code me-1"></i>lib/lockout.js</div><pre><code class="language-javascript">// Failed attempts counted in the database (settings rows), so the limit holds across every server instance.
+// `max` misses within `ms` lock the account for `ms` from the last miss. Used for password sign-in.
+export function lockout(prefix, max, ms) {
+  const key = (id) =&gt; `${prefix}:${id}`;
+  const read = async (id) =&gt; {
+    const { data } = await db().from(&#x27;settings&#x27;).select(&#x27;value&#x27;).eq(&#x27;key&#x27;, key(id)).maybeSingle();
+    try {
+      const v = JSON.parse(data?.value || &#x27;{}&#x27;);
+      return { n: Number(v.n) || 0, at: Number(v.at) || 0 };
+    } catch {
+      return { n: 0, at: 0 };
+    }
+  };
+  return {
+    // Time (ms) the lock ends, or 0 when not locked.
+    async lockedUntil(id) {
+      const { n, at } = await read(id);
+      return n &gt;= max &amp;&amp; Date.now() - at &lt; ms ? at + ms : 0;
+    },
+    async recordFail(id) {
+      const prev = await read(id);
+      const fresh = Date.now() - prev.at &gt; ms;
+      await saveSetting(key(id), JSON.stringify({ n: (fresh ? 0 : prev.n) + 1, at: Date.now() }));
+    },
+    clear: (id) =&gt; db().from(&#x27;settings&#x27;).delete().eq(&#x27;key&#x27;, key(id)),
+  };
+}
+
+// Password sign-in: 10 wrong passwords for one account lock it for 15 minutes (any IP, any server instance).
+export const loginLock = lockout(&#x27;login_fail&#x27;, 10, 15 * 60 * 1000);</code></pre></div>
+          </div><div class="tab-pane fade" id="snip-discord" role="tabpanel" aria-labelledby="snip-discord-tab" tabindex="0">
+            <p class="small text-muted-2 mb-2">The automatic teaser posts with zero pings. Later announcements can only ping the configured roles, never @everyone, even if someone types a mention into an op title.</p>
+            <div class="code-card"><div class="code-head"><i class="bi bi-file-earmark-code me-1"></i>lib/discord.js</div><pre><code class="language-javascript">// Only the configured roles can ping (any number of them); a role mention typed into an op&#x27;s title or
+// description, @everyone and @here never do.
+const mentionOnly = (pings) =&gt; ({ parse: [], roles: roleIds(pings) });
+
+// Teaser posted automatically when an op is created: no pings, no details yet.
+export function buildTeaserPayload(event) {
+  const label = kind(event).toUpperCase();
+  const embed = {
+    title: event.title,
+    description: `${taglineText()}\n\nStandby for further details.`,
+    color: COLOR_TEASER,
+    fields: [{ name: &#x27;Type&#x27;, value: displayType(event), inline: true }],
+    footer: { text: footerText() },
+  };
+  if (event.image_url) embed.image = { url: event.image_url };
+  return {
+    content: `🛰️ **NEW ${label}: ${event.title}** has been created. Standby for further details.`,
+    embeds: [embed],
+    allowed_mentions: { parse: [] },
+  };
+}</code></pre></div>
+          </div>
         </div>
 
         <!-- Changelog (dynamic: kind = changelog) -->
@@ -259,7 +398,7 @@
             <a class="small" href="https://github.com/jajaa17/JudielPortfolio" target="_blank" rel="noopener"><i class="bi bi-github me-1"></i>View source</a>
           </div></div></div>
         </div>
-        <p class="small text-muted-2 mt-3 mb-0">More on <a href="https://github.com/jajaa17" target="_blank" rel="noopener">github.com/jajaa17</a> and <a href="https://youtube.com/@jaja8249" target="_blank" rel="noopener">youtube.com/@jaja8249</a>.</p>
+        <p class="small text-muted-2 mt-3 mb-0">More on <a href="https://github.com/jajaa17" target="_blank" rel="noopener">github.com/jajaa17</a>.</p>
       </div>
     </section>
 
