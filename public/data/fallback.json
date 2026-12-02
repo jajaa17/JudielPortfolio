@@ -121,26 +121,6 @@
       "sort_order": 10
     },
     {
-      "id": "fallback-12",
-      "kind": "wireframe",
-      "title": "Home — low fidelity",
-      "body": "Hero first: unit name, one primary CTA (Join Now) and sign-in. Everything else sits below the fold.",
-      "tag": "Low-fi",
-      "image_url": "/assets/wireframes/home-lofi.svg",
-      "link_url": null,
-      "sort_order": 10
-    },
-    {
-      "id": "fallback-13",
-      "kind": "wireframe",
-      "title": "Home — high fidelity",
-      "body": "Same structure with the unit theme applied. Contrast checked against WCAG AA; CTA keeps the strongest colour.",
-      "tag": "High-fi",
-      "image_url": "/assets/wireframes/home-hifi.svg",
-      "link_url": null,
-      "sort_order": 20
-    },
-    {
       "id": "fallback-14",
       "kind": "figma",
       "title": "NexusReforged UI kit",
@@ -149,6 +129,76 @@
       "image_url": null,
       "link_url": null,
       "sort_order": 10
+    },
+    {
+      "id": "fallback-w1",
+      "kind": "wireframe",
+      "title": "Home: desktop",
+      "body": "Hero first: PJSF × AO logo lockup, one primary CTA, admin controls inline, and a live stats strip that overlaps the hero.",
+      "tag": "Low-fi",
+      "image_url": "/assets/wireframes/nexus-home-lofi.svg",
+      "link_url": null,
+      "sort_order": 10
+    },
+    {
+      "id": "fallback-w2",
+      "kind": "wireframe",
+      "title": "Partnership & how we run",
+      "body": "Balikatan banner with numbered value cards. Five op classifications live in one tabbed panel with an intensity meter.",
+      "tag": "Low-fi",
+      "image_url": "/assets/wireframes/nexus-partnership-lofi.svg",
+      "link_url": null,
+      "sort_order": 20
+    },
+    {
+      "id": "fallback-w3",
+      "kind": "wireframe",
+      "title": "Battle rhythm & roadmap",
+      "body": "Weekly schedule with a time-zone switcher for AO members abroad, plus an alternating milestone timeline admins edit inline.",
+      "tag": "Low-fi",
+      "image_url": "/assets/wireframes/nexus-schedule-lofi.svg",
+      "link_url": null,
+      "sort_order": 30
+    },
+    {
+      "id": "fallback-w4",
+      "kind": "wireframe",
+      "title": "Server & next deployment",
+      "body": "Public 24/7 server card with the exact server name, and a next-op card with live status and a single Slot In action.",
+      "tag": "Low-fi",
+      "image_url": "/assets/wireframes/nexus-deployment-lofi.svg",
+      "link_url": null,
+      "sort_order": 40
+    },
+    {
+      "id": "fallback-w5",
+      "kind": "wireframe",
+      "title": "Mobile: home & nav drawer",
+      "body": "Designed at 360–390px first. Stacked full-width CTAs, a 2×2 stats grid, and a full-height drawer with 48px touch targets.",
+      "tag": "Mobile",
+      "image_url": "/assets/wireframes/nexus-mobile-lofi.svg",
+      "link_url": null,
+      "sort_order": 50
+    },
+    {
+      "id": "fallback-w6",
+      "kind": "wireframe",
+      "title": "Operation lifecycle",
+      "body": "Swimlanes for curator, admin, Discord and player: submit → review → teaser → announce → slot in → reminder → complete.",
+      "tag": "User flow",
+      "image_url": "/assets/wireframes/nexus-flow.svg",
+      "link_url": null,
+      "sort_order": 60
+    },
+    {
+      "id": "fallback-w7",
+      "kind": "wireframe",
+      "title": "Home: shipped UI",
+      "body": "The live page with redlines: type, CTA contrast, admin-only controls, the card system and the PJSF colour tokens.",
+      "tag": "High-fi",
+      "image_url": "/assets/wireframes/nexus-home-hifi.svg",
+      "link_url": null,
+      "sort_order": 70
     }
   ]
 }

@@ -48,7 +48,8 @@ JudielPortfolio/
 │       └── img/favicon.svg
 ├── supabase/
 │   ├── schema.sql            # Tables + RLS policies
-│   └── seed.sql              # Starter content (optional)
+│   ├── seed.sql              # Starter content (optional)
+│   └── update-wireframes.sql # Swaps in the Nexus wireframes on an existing database
 ├── .env.example
 ├── .gitignore
 ├── package.json

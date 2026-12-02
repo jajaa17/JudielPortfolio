@@ -66,7 +66,7 @@ function renderFigma(items) {
   const embed = document.getElementById('figmaEmbed');
   embed.innerHTML = main
     ? `<iframe class="figma-frame" src="${esc(figmaEmbedUrl(main.link_url))}" title="${esc(main.title)} (Figma)" loading="lazy" allowfullscreen></iframe>`
-    : `<div class="figma-frame figma-empty"><i class="bi bi-vector-pen fs-1 mb-2"></i><span>Figma file coming soon</span></div>`;
+    : `<img class="figma-frame" style="object-fit:contain;background:#E5E5E5" src="/assets/wireframes/nexus-flow.svg" alt="Nexus Reforged operation lifecycle user flow">`;
 
   document.getElementById('figmaLinks').innerHTML = items
     .filter((f) => safeUrl(f.link_url))
