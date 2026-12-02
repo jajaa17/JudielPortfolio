@@ -154,6 +154,9 @@ const SETTINGS_FORM = [
     ['work_label', 'text', 'Full-time pill text'],
     ['open_to_freelance', 'bool', 'Open to freelance', 'Shows the gold pill and the "Start a freelance project" button.'],
     ['freelance_label', 'text', 'Freelance pill text'],
+    ['gig_title', 'text', 'Fiverr gig title', 'Shown in the freelance card in Contact.'],
+    ['gig_price', 'text', 'Gig price', 'For example: From $80'],
+    ['gig_url', 'url', 'Fiverr gig URL', 'Leave empty to hide the gig card and button.'],
   ]],
   ['Hero', [
     ['hero_eyebrow', 'text', 'Eyebrow'],

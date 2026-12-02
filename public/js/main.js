@@ -208,7 +208,8 @@ function applySettings(st) {
   // Availability toggles
   const work = st.open_to_work !== false, freelance = st.open_to_freelance !== false;
   document.querySelectorAll('[data-work]').forEach((el) => { el.hidden = !work; });
-  document.querySelectorAll('[data-freelance]').forEach((el) => { el.hidden = !freelance; });
+  const gig = !('gig_url' in st) || Boolean(safeUrl(st.gig_url)); // empty URL hides the gig
+  document.querySelectorAll('[data-freelance]').forEach((el) => { el.hidden = !freelance || (el.hasAttribute('data-gig') && !gig); });
   document.querySelectorAll('[data-availability]').forEach((el) => { el.hidden = !work && !freelance; });
 
   // Nexus repo private / public

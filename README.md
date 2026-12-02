@@ -99,7 +99,7 @@ git push
 
 Sign in with the shield icon in the navbar, then go to `/admin`. Everything on the page is editable there, and only by an admin.
 
-**Site settings tab:** availability toggles (full-time and freelance), hero text, About and stats, the experience heading, the Nexus case-study text and links, the private-repo toggle, UX notes, and contact details.
+**Site settings tab:** availability toggles (full-time and freelance), the Fiverr gig (title, price, link), hero text, About and stats, the experience heading, the Nexus case-study text and links, the private-repo toggle, UX notes, and contact details.
 
 **Content tab:**
 
