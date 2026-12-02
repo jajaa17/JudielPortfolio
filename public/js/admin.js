@@ -17,7 +17,7 @@ async function init() {
     $('adminEmail').textContent = me.email;
     $('gate').hidden = true;
     $('app').hidden = false;
-    await Promise.all([refresh(), loadSettings()]);
+    await Promise.all([refresh(), loadSettings(), loadInquiries()]);
   } catch (err) {
     if (err.status === 401 || err.status === 403) {
       (await getSupabase()).auth.signOut();
@@ -158,6 +158,16 @@ const SETTINGS_FORM = [
     ['gig_price', 'text', 'Gig price', 'For example: From $80'],
     ['gig_url', 'url', 'Fiverr gig URL', 'Leave empty to hide the gig card and button.'],
   ]],
+  ['Philippines (local clients)', [
+    ['ph_enabled', 'bool', 'Show Philippines pricing', 'Adds the Philippines / International switch. PH visitors see it by default (based on their time zone).'],
+    ['facebook_name', 'text', 'Facebook name'],
+    ['facebook_url', 'url', 'Facebook profile link', 'Paste your profile link. Leave it empty to hide the Facebook buttons.'],
+    ['ph_note', 'area', 'Note for PH clients'],
+    ['ph_packages', 'area', 'Packages', 'One per line: Name | Price | Detail · Detail'],
+    ['ph_perks', 'area', 'Perks', 'One per line.'],
+    ['ph_maintenance', 'text', 'Maintenance price'],
+    ['intl_note', 'area', 'Note for international clients'],
+  ]],
   ['Hero', [
     ['hero_eyebrow', 'text', 'Eyebrow'],
     ['hero_title', 'area', 'Title', 'New line = line break.'],
@@ -276,3 +286,51 @@ $('signOutBtn').addEventListener('click', async () => {
 });
 
 init();
+
+// ---------- Inquiries (from /hire) ----------
+let inquiries = [];
+
+async function loadInquiries() {
+  try {
+    inquiries = (await authFetch('/api/admin/inquiries')).inquiries;
+    renderInquiries();
+  } catch (err) {
+    showError(err.message);
+  }
+}
+
+function renderInquiries() {
+  $('inqCount').textContent = inquiries.length || '';
+  $('inqList').innerHTML = inquiries.map((q) => {
+    const when = new Date(q.created_at).toLocaleString();
+    const meta = [q.project_type, q.budget && `Budget: ${q.budget}`, q.timeline, q.facebook && `FB: ${q.facebook}`].filter(Boolean);
+    const reply = `mailto:${encodeURIComponent(q.email).replace('%40', '@')}?subject=${encodeURIComponent('Re: your website project')}`;
+    return `
+    <div class="card-x mb-3" data-id="${esc(q.id)}"><div class="card-body">
+      <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+        <div><strong>${esc(q.name)}</strong> <span class="badge ${q.region === 'ph' ? 'text-bg-warning' : 'text-bg-secondary'} ms-1">${q.region === 'ph' ? 'PH' : 'International'}</span>
+          <div class="small text-muted-2">${esc(q.email)} · ${esc(when)}</div></div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-sm btn-accent" href="${esc(reply)}"><i class="bi bi-reply me-1"></i>Reply</a>
+          <button class="btn btn-sm btn-outline-danger" data-del><i class="bi bi-trash"></i><span class="visually-hidden">Delete</span></button>
+        </div>
+      </div>
+      ${meta.length ? `<div class="mb-2">${meta.map((m) => `<span class="chip">${esc(m)}</span>`).join('')}</div>` : ''}
+      <p class="mb-0" style="white-space: pre-wrap">${esc(q.message)}</p>
+    </div></div>`;
+  }).join('') || '<p class="text-muted-2">No inquiries yet. Submissions from /hire show up here.</p>';
+}
+
+$('inqList').addEventListener('click', async (e) => {
+  if (!e.target.closest('[data-del]')) return;
+  const card = e.target.closest('[data-id]');
+  if (!confirm('Delete this inquiry? This can\'t be undone.')) return;
+  try {
+    await authFetch(`/api/admin/inquiries?id=${card.dataset.id}`, { method: 'DELETE' });
+    inquiries = inquiries.filter((q) => q.id !== card.dataset.id);
+    renderInquiries();
+  } catch (err) {
+    showError(err.message);
+  }
+});
+$('inqRefresh').addEventListener('click', loadInquiries);

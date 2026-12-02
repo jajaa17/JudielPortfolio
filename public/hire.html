@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start a freelance project · Judiel Hipolito</title>
+  <meta name="description" content="Tell Judiel Hipolito about your website project: landing pages, multi-page sites, and full-stack sites with login and an admin dashboard.">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar sticky-top" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/">Judiel<span class="text-warning">.</span></a>
+      <a class="btn btn-sm btn-outline-light" href="/#services"><i class="bi bi-arrow-left me-1"></i>Back to portfolio</a>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <p class="eyebrow">Freelance</p>
+        <h1 class="h2 mb-3">Start a freelance project</h1>
+        <p class="text-muted-2">Tell me what you need and I'll reply by email with questions, a quote and a timeline. The first consultation is free.</p>
+
+        <div class="region-switch mb-4" role="group" aria-label="Choose your region" id="regionSwitch">
+          <button type="button" class="btn btn-sm" data-region="ph" aria-pressed="false">🇵🇭 Philippines (₱)</button>
+          <button type="button" class="btn btn-sm" data-region="intl" aria-pressed="false">🌍 International ($)</button>
+        </div>
+
+        <div data-region-pane="ph">
+          <div class="card-x ph-note mb-3"><div class="card-body small">
+            <p class="mb-2" data-s="ph_note">Based in the Philippines? You don’t need to go through Fiverr. Message me on Facebook or by email and pay in pesos. My Fiverr packages start at $80 and Fiverr adds its own service fees on top, so booking me directly costs local clients a lot less.</p>
+            <ul class="list-unstyled mb-0" id="phSummary"></ul>
+          </div></div>
+        </div>
+        <div data-region-pane="intl" hidden>
+          <div class="card-x mb-3"><div class="card-body small">
+            <p class="mb-2" data-s="intl_note">Outside the Philippines? Book through my Fiverr gig, where Fiverr handles and protects the payment. Or send me a project brief directly.</p>
+            <a class="btn btn-sm btn-accent" href="https://www.fiverr.com/jajaa17/build-a-responsive-website-with-login-and-admin-panel" data-href="gig_url" data-gig target="_blank" rel="noopener"><i class="bi bi-briefcase me-1"></i>View my Fiverr gig</a>
+          </div></div>
+        </div>
+
+        <h2 class="h6 mt-4">Prefer to message me directly?</h2>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-sm btn-outline-light" href="mailto:judielhipolito@gmail.com?subject=Website%20project" data-mail="Website project"><i class="bi bi-envelope me-1"></i><span data-s="contact_email">judielhipolito@gmail.com</span></a>
+          <a class="btn btn-sm btn-outline-light" href="#" data-href="facebook_url" data-fb hidden target="_blank" rel="noopener"><i class="bi bi-facebook me-1"></i><span data-s="facebook_name">Judiel Hipolito</span></a>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <form class="card-x" id="hireForm" novalidate>
+          <div class="card-body p-4">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="h-name">Your name</label>
+                <input class="form-control" id="h-name" name="name" maxlength="100" autocomplete="name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="h-email">Email</label>
+                <input class="form-control" id="h-email" name="email" type="email" maxlength="200" autocomplete="email" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="h-type">What do you need?</label>
+                <select class="form-select" id="h-type" name="project_type"></select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="h-timeline">Timeline</label>
+                <select class="form-select" id="h-timeline" name="timeline">
+                  <option value="">Not sure yet</option>
+                  <option>As soon as possible</option>
+                  <option>Within 2 weeks</option>
+                  <option>Within a month</option>
+                  <option>Flexible</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="h-budget">Budget <span class="text-muted-2 small">(optional)</span></label>
+                <input class="form-control" id="h-budget" name="budget" maxlength="60" placeholder="e.g. ₱5,000 or $300">
+              </div>
+              <div class="col-md-6" data-region-pane="ph">
+                <label class="form-label" for="h-fb">Facebook / Messenger <span class="text-muted-2 small">(optional)</span></label>
+                <input class="form-control" id="h-fb" name="facebook" maxlength="200" placeholder="Name or profile link">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="h-message">Tell me about the project</label>
+                <textarea class="form-control" id="h-message" name="message" rows="6" maxlength="4000" required
+                  placeholder="What is the website for? Which pages or features do you need? Any sites you like?"></textarea>
+              </div>
+              <!-- Honeypot: hidden from people, bots fill it in -->
+              <div class="visually-hidden" aria-hidden="true">
+                <label for="h-website">Website</label>
+                <input id="h-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+            </div>
+            <div class="alert alert-danger small py-2 mt-3 mb-0 d-none" id="hireError" role="alert"></div>
+            <button type="submit" class="btn btn-accent btn-lg w-100 mt-4" id="hireSubmit"><i class="bi bi-send me-1"></i>Send project details</button>
+            <p class="small text-muted-2 mt-2 mb-0">Your details are only used to reply to you.</p>
+          </div>
+        </form>
+
+        <div class="card-x d-none" id="hireDone" role="status">
+          <div class="card-body p-5 text-center">
+            <i class="bi bi-check2-circle text-warning" style="font-size:3rem"></i>
+            <h2 class="h4 mt-2">Thanks, I got your message!</h2>
+            <p class="text-muted-2 mb-4">I'll reply to your email soon. Check your spam folder if you don't see it.</p>
+            <a class="btn btn-outline-light" href="/"><i class="bi bi-arrow-left me-1"></i>Back to portfolio</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/hire.js"></script>
+</body>
+</html>

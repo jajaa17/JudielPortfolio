@@ -2,7 +2,7 @@
 
 Personal portfolio and **Nexus Reforged** case study for Judiel Angelico B. Hipolito, a front-end developer, UI/UX designer and game programmer.
 
-**Live:** `https://<your-project>.vercel.app` · **Résumé:** [`public/assets/resume`](public/assets/resume/Judiel_Hipolito_Resume.pdf)
+**Live:** [jaja-portfolio-xi.vercel.app](https://jaja-portfolio-xi.vercel.app) · **Résumé:** [`public/assets/resume`](public/assets/resume/Judiel_Hipolito_Resume.pdf)
 
 | Layer | Tech |
 |---|---|
@@ -25,16 +25,20 @@ Personal portfolio and **Nexus Reforged** case study for Judiel Angelico B. Hipo
 JudielPortfolio/
 ├── api/                      # Vercel Node.js functions (each file = one route)
 │   ├── config.js             # GET  /api/config       → public Supabase URL + anon key
-│   ├── items.js              # GET  /api/items        → published items (edge-cached 60s)
+│   ├── items.js              # GET  /api/items        → published items + settings (edge-cached 60s)
+│   ├── inquiry.js            # POST /api/inquiry      → /hire form (rate-limited, emails you)
 │   └── admin/
 │       ├── me.js             # GET  /api/admin/me     → 200 only for admins
 │       ├── items.js          # GET/POST/PUT/DELETE/PATCH (admin CRUD + reorder)
-│       └── settings.js       # GET/PUT site settings (toggles, hero, about, contact…)
+│       ├── settings.js       # GET/PUT site settings (toggles, hero, about, contact…)
+│       └── inquiries.js      # GET/DELETE project inquiries
 ├── lib/                      # Shared server code (not routes)
 │   ├── supabase.js           # clients + requireAdmin()
-│   └── validate.js           # input validation, https-only links
+│   ├── validate.js           # input validation, https-only links
+│   └── mail.js               # Gmail notification for new inquiries
 ├── public/                   # Static site (Vercel output directory)
 │   ├── index.html            # Portfolio + case study + login modal
+│   ├── hire.html             # Start a freelance project form
 │   ├── admin.html            # Admin dashboard
 │   ├── css/styles.css
 │   ├── js/
@@ -51,7 +55,8 @@ JudielPortfolio/
 │   ├── schema.sql            # Tables + RLS policies
 │   ├── seed.sql              # Starter content (optional)
 │   ├── update-wireframes.sql # Swaps in the Nexus wireframes on an existing database
-│   └── update-2-settings.sql # Adds site settings (freelance toggle) + editable sections
+│   ├── update-2-settings.sql # Adds site settings (freelance toggle) + editable sections
+│   └── update-3-inquiries.sql # Adds the /hire project form inbox
 ├── .env.example
 ├── .gitignore
 ├── package.json
@@ -91,7 +96,7 @@ git push
 ### 4. Deploy on Vercel
 1. [vercel.com/new](https://vercel.com/new) → import `jajaa17/JudielPortfolio`.
 2. Framework preset: **Other**. Leave the build command empty. The output directory comes from `vercel.json`.
-3. **Environment Variables**: add `SUPABASE_URL` and `SUPABASE_ANON_KEY` for Production, Preview and Development.
+3. **Environment Variables**: add `SUPABASE_URL` and `SUPABASE_ANON_KEY` for Production, Preview and Development. For email alerts from the /hire form, also add `GMAIL_USER` and `GMAIL_APP_PASSWORD` (a Google App Password, the same kind Nexus Reforged uses).
 4. Deploy. From then on, every push to `main` redeploys automatically.
 5. Back in Supabase: **Authentication → URL Configuration** → set **Site URL** to your Vercel URL.
 
@@ -119,6 +124,12 @@ Sign in with the shield icon in the navbar, then go to `/admin`. Everything on t
 Changes show on the public page within about a minute (edge cache).
 
 Wireframes and screenshots go in `public/assets/…` and are committed to GitHub. That keeps them off Supabase Storage and bandwidth, so they don't count against the free-plan limits.
+
+## Freelance: services, regions and the /hire form
+
+- **Services & pricing** shows Philippine peso packages with Facebook/email contact for visitors in the Philippines (detected from the browser's time zone, no tracking) and the Fiverr gig for everyone else. Visitors can switch manually, and their choice is remembered.
+- **/hire** is a project form. Submissions are saved in Supabase (see the **Inquiries** tab in /admin) and emailed to `GMAIL_USER` with Reply-To set to the client.
+- Spam protection: a hidden honeypot field, a minimum fill time, and a database rate limit (3 per visitor every 15 minutes, 30 per hour overall).
 
 ## Free-tier notes
 

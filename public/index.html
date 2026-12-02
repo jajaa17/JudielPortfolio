@@ -33,6 +33,7 @@
           <li class="nav-item"><a class="nav-link" href="#design">Design</a></li>
           <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
           <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item" data-freelance><a class="nav-link" href="#services">Services</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
         <div class="d-flex gap-2 ms-lg-3">
@@ -59,7 +60,7 @@
             <div class="d-flex flex-wrap gap-2 mb-4">
               <a class="btn btn-accent btn-lg" href="#case-study">See the case study <i class="bi bi-arrow-down-short"></i></a>
               <a class="btn btn-outline-light btn-lg" href="/assets/resume/Judiel_Hipolito_Resume.pdf" download><i class="bi bi-download me-1"></i>Download résumé</a>
-              <a class="btn btn-outline-warning btn-lg" href="https://www.fiverr.com/jajaa17/build-a-responsive-website-with-login-and-admin-panel" data-href="gig_url" data-freelance data-gig target="_blank" rel="noopener"><i class="bi bi-briefcase me-1"></i>Hire me on Fiverr</a>
+              <a class="btn btn-outline-warning btn-lg" href="#services" data-freelance><i class="bi bi-briefcase me-1"></i>Hire me</a>
             </div>
             <p class="small text-muted-2 mb-0"><i class="bi bi-geo-alt me-1"></i><span data-s="location">Antipolo City, Rizal, Philippines</span> · <i class="bi bi-globe2 mx-1"></i><span data-s="work_hours">Remote · PH, US and EU hours</span></p>
           </div>
@@ -483,17 +484,55 @@ export function buildTeaserPayload(event) {
       </div>
     </section>
 
-    <!-- ===== Contact ===== -->
-    <section id="contact">
-      <div class="container text-center">
-        <p class="eyebrow">Contact</p>
-        <h2 class="mb-3" data-s="contact_title">Let's build something.</h2>
-        <div class="d-flex flex-wrap justify-content-center gap-2 mb-3" data-availability>
-          <span class="status-pill" data-work><span class="dot"></span><span data-s="work_label">Open to full-time remote roles</span></span>
-          <span class="status-pill freelance" data-freelance><span class="dot"></span><span data-s="freelance_label">Available for freelance projects</span></span>
+    <!-- ===== Services & pricing (freelance) ===== -->
+    <section id="services" data-freelance>
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div>
+            <p class="eyebrow">Freelance</p>
+            <h2 class="mb-1">Services &amp; pricing</h2>
+            <p class="text-muted-2 mb-0">Fast, modern, mobile-friendly websites for businesses, organizations, communities and personal brands.</p>
+          </div>
+          <div class="region-switch" role="group" aria-label="Choose your region" id="regionSwitch">
+            <button type="button" class="btn btn-sm" data-region="ph" aria-pressed="false">🇵🇭 Philippines (₱)</button>
+            <button type="button" class="btn btn-sm" data-region="intl" aria-pressed="false">🌍 International ($)</button>
+          </div>
         </div>
-        <div class="row justify-content-center mb-4" data-freelance data-gig>
-          <div class="col-lg-7">
+
+        <!-- Philippines: peso packages, direct contact -->
+        <div data-region-pane="ph">
+          <div class="card-x ph-note mb-4"><div class="card-body d-flex gap-3 align-items-start">
+            <i class="bi bi-geo-alt-fill fs-4 text-warning"></i>
+            <p class="mb-0" data-s="ph_note">Based in the Philippines? You don’t need to go through Fiverr. Message me on Facebook or by email and pay in pesos. My Fiverr packages start at $80 and Fiverr adds its own service fees on top, so booking me directly costs local clients a lot less.</p>
+          </div></div>
+          <div class="row g-3 mb-4" id="phPackages">
+            <div class="col-md-6 col-lg-3"><div class="card-x"><div class="card-body"><div class="small text-muted-2">Starter</div><div class="price">₱1,200</div><ul class="small text-muted-2 mb-0"><li>1-page website</li><li>3-day delivery</li></ul></div></div></div>
+            <div class="col-md-6 col-lg-3"><div class="card-x"><div class="card-body"><div class="small text-muted-2">Standard</div><div class="price">₱5,000</div><ul class="small text-muted-2 mb-0"><li>Up to 5 pages</li><li>7-day delivery</li></ul></div></div></div>
+            <div class="col-md-6 col-lg-3"><div class="card-x"><div class="card-body"><div class="small text-muted-2">Pro</div><div class="price">Starts at ₱10,000</div><ul class="small text-muted-2 mb-0"><li>Member login, admin dashboard &amp; database</li><li>2–3 weeks</li></ul></div></div></div>
+            <div class="col-md-6 col-lg-3"><div class="card-x"><div class="card-body"><div class="small text-muted-2">Custom projects</div><div class="price">Let’s talk</div><ul class="small text-muted-2 mb-0"><li>Have a specific idea? Tell me about it.</li></ul></div></div></div>
+          </div>
+          <div class="row g-3 align-items-center">
+            <div class="col-lg-7">
+              <ul class="list-unstyled small mb-2" id="phPerks">
+                <li><i class="bi bi-check2-circle text-warning me-2"></i>Your website, your hosting account</li>
+                <li><i class="bi bi-check2-circle text-warning me-2"></i>Free initial consultation</li>
+                <li><i class="bi bi-check2-circle text-warning me-2"></i>50% down payment, 50% upon completion</li>
+              </ul>
+              <p class="small text-muted-2 mb-0"><i class="bi bi-tools me-2"></i>Maintenance: <span data-s="ph_maintenance">₱1,000/month</span> · <i class="bi bi-facebook mx-1"></i>Facebook: <span data-s="facebook_name">Judiel Hipolito</span></p>
+            </div>
+            <div class="col-lg-5 d-flex flex-wrap gap-2 justify-content-lg-end">
+              <a class="btn btn-accent" href="/hire?region=ph"><i class="bi bi-send me-1"></i>Start a project</a>
+              <a class="btn btn-outline-light" href="#" data-href="facebook_url" data-fb hidden target="_blank" rel="noopener"><i class="bi bi-messenger me-1"></i>Message on Facebook</a>
+              <a class="btn btn-outline-light" href="mailto:judielhipolito@gmail.com?subject=Website%20project%20(PH)" data-mail="Website project (PH)"><i class="bi bi-envelope me-1"></i>Email me</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- International: Fiverr -->
+        <div data-region-pane="intl" hidden>
+          <p class="text-muted-2" data-s="intl_note">Outside the Philippines? Book through my Fiverr gig, where Fiverr handles and protects the payment. Or send me a project brief directly.</p>
+        <div class="row mb-3" data-gig>
+          <div class="col-lg-8">
             <a class="card-x d-block text-start text-decoration-none" href="https://www.fiverr.com/jajaa17/build-a-responsive-website-with-login-and-admin-panel" data-href="gig_url" target="_blank" rel="noopener">
               <div class="card-body d-flex align-items-center gap-3">
                 <div class="fs-2 text-warning"><i class="bi bi-briefcase"></i></div>
@@ -507,10 +546,25 @@ export function buildTeaserPayload(event) {
             </a>
           </div>
         </div>
+          <a class="btn btn-outline-light" href="/hire?region=intl"><i class="bi bi-send me-1"></i>Send a project brief</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact">
+      <div class="container text-center">
+        <p class="eyebrow">Contact</p>
+        <h2 class="mb-3" data-s="contact_title">Let's build something.</h2>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-3" data-availability>
+          <span class="status-pill" data-work><span class="dot"></span><span data-s="work_label">Open to full-time remote roles</span></span>
+          <span class="status-pill freelance" data-freelance><span class="dot"></span><span data-s="freelance_label">Available for freelance projects</span></span>
+        </div>
         <p class="text-muted-2 mb-4" data-s="contact_body">Fastest reply is by email.</p>
         <div class="d-flex flex-wrap justify-content-center gap-2">
           <a class="btn btn-accent btn-lg" href="mailto:judielhipolito@gmail.com" data-mail><i class="bi bi-envelope me-1"></i><span data-s="contact_email">judielhipolito@gmail.com</span></a>
-          <a class="btn btn-outline-light btn-lg" href="mailto:judielhipolito@gmail.com?subject=Freelance%20project" data-mail="Freelance project" data-freelance><i class="bi bi-briefcase me-1"></i>Start a freelance project</a>
+          <a class="btn btn-outline-light btn-lg" href="/hire" data-hire data-freelance><i class="bi bi-briefcase me-1"></i>Start a freelance project</a>
+          <a class="btn btn-outline-light btn-lg" href="#" data-href="facebook_url" data-fb hidden target="_blank" rel="noopener"><i class="bi bi-facebook me-1"></i>Facebook</a>
           <a class="btn btn-outline-light btn-lg" href="https://github.com/jajaa17" data-href="github_url" target="_blank" rel="noopener"><i class="bi bi-github me-1"></i>GitHub</a>
           <a class="btn btn-outline-light btn-lg" href="/assets/resume/Judiel_Hipolito_Resume.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-person me-1"></i>Résumé</a>
         </div>

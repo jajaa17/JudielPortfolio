@@ -33,6 +33,7 @@
     <ul class="nav nav-pills filter-group mb-4" role="tablist" id="adminTabs">
       <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-settings" type="button" role="tab"><i class="bi bi-sliders me-1"></i>Site settings</button></li>
       <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-items" type="button" role="tab"><i class="bi bi-collection me-1"></i>Content</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-inquiries" type="button" role="tab"><i class="bi bi-inbox me-1"></i>Inquiries <span class="badge text-bg-warning ms-1" id="inqCount"></span></button></li>
     </ul>
     <div class="alert alert-danger d-none" id="pageError" role="alert"></div>
 
@@ -83,6 +84,18 @@
       </table>
     </div>
     <p class="small text-muted-2 mt-2">Arrows reorder items within the same kind. The public page caches for about a minute.</p>
+    </div>
+
+    <!-- Inquiries from /hire -->
+    <div class="tab-pane fade" id="tab-inquiries" role="tabpanel">
+      <div class="d-flex justify-content-between align-items-end mb-3">
+        <div>
+          <h1 class="h3 mb-1">Project inquiries</h1>
+          <p class="small text-muted-2 mb-0">From the "Start a freelance project" form. Reply opens your email app.</p>
+        </div>
+        <button class="btn btn-sm btn-outline-light" id="inqRefresh"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+      </div>
+      <div id="inqList"></div>
     </div>
     </div>
   </main>

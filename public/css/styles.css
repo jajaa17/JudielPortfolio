@@ -63,6 +63,13 @@ section + section { border-top: 1px solid var(--line); }
 @keyframes pulse { 50% { opacity: .35; } }
 [hidden] { display: none !important; }
 
+/* Services & pricing */
+.price { font-family: "Space Grotesk", sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); margin: .25rem 0 .5rem; }
+.ph-note { border-color: rgba(245, 179, 1, .45); background: linear-gradient(90deg, rgba(0, 56, 168, .14), rgba(206, 17, 38, .10)); }
+.region-switch { display: inline-flex; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.region-switch .btn { border-radius: 999px; color: var(--muted); border: 0; }
+.region-switch .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+
 /* Filter buttons */
 .filter-group .btn { --bs-btn-color: var(--muted); --bs-btn-border-color: var(--line); --bs-btn-hover-bg: var(--surface-2);
   --bs-btn-hover-color: #fff; --bs-btn-active-bg: var(--accent); --bs-btn-active-color: var(--accent-ink); border-radius: 999px !important; margin: 0 .4rem .4rem 0; }

@@ -6,12 +6,13 @@
   "type": "module",
   "scripts": {
     "dev": "vercel dev",
-    "check": "node --check lib/supabase.js && node --check lib/validate.js && node --check api/config.js && node --check api/items.js && node --check api/admin/me.js && node --check api/admin/items.js && node --check api/admin/settings.js"
+    "check": "node --check lib/supabase.js && node --check lib/validate.js && node --check api/config.js && node --check api/items.js && node --check api/admin/me.js && node --check api/admin/items.js && node --check api/admin/settings.js && node --check api/admin/inquiries.js && node --check api/inquiry.js && node --check lib/mail.js"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.45.0"
+    "@supabase/supabase-js": "^2.45.0",
+    "nodemailer": "^10.6.3"
   }
 }

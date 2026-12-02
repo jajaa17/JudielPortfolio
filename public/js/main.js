@@ -1,5 +1,6 @@
 // Public page: loads showcase items, renders dynamic sections, handles admin login.
 import { getSupabase, authFetch, esc, safeUrl } from './supabase-client.js';
+import { getRegion, saveRegion, parsePackages } from './region.js';
 
 document.getElementById('year').textContent = new Date().getFullYear();
 document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
@@ -180,6 +181,24 @@ function renderCerts(items) {
       <div class="small text-muted-2">${esc([x.body, x.tag].filter(Boolean).join(' · '))}</div></div></div></div>`).join('');
 }
 
+// ---------- Region (Philippines vs international pricing) ----------
+let region = getRegion();
+let phEnabled = true;
+
+function setRegion(r, remember = false) {
+  region = phEnabled ? r : 'intl';
+  if (remember) saveRegion(region);
+  document.getElementById('regionSwitch').hidden = !phEnabled;
+  document.querySelectorAll('[data-region]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.region === region)));
+  document.querySelectorAll('[data-region-pane]').forEach((el) => { el.hidden = el.dataset.regionPane !== region; });
+  document.querySelectorAll('[data-hire]').forEach((a) => { a.href = `/hire?region=${region}`; });
+}
+document.getElementById('regionSwitch').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-region]');
+  if (b) setRegion(b.dataset.region, true);
+});
+setRegion(region);
+
 // ---------- Site settings (text, toggles, links) ----------
 function applySettings(st) {
   const has = (k) => st[k] !== undefined && st[k] !== null;
@@ -208,8 +227,25 @@ function applySettings(st) {
   // Availability toggles
   const work = st.open_to_work !== false, freelance = st.open_to_freelance !== false;
   document.querySelectorAll('[data-work]').forEach((el) => { el.hidden = !work; });
+  document.querySelectorAll('[data-freelance]').forEach((el) => { el.hidden = !freelance; });
   const gig = !('gig_url' in st) || Boolean(safeUrl(st.gig_url)); // empty URL hides the gig
-  document.querySelectorAll('[data-freelance]').forEach((el) => { el.hidden = !freelance || (el.hasAttribute('data-gig') && !gig); });
+  document.querySelectorAll('[data-gig]').forEach((el) => { el.hidden = !gig; });
+  document.querySelectorAll('[data-fb]').forEach((el) => { el.hidden = !safeUrl(st.facebook_url); });
+
+  // Philippines pricing
+  if (has('ph_packages')) {
+    document.getElementById('phPackages').innerHTML = parsePackages(st.ph_packages).map((p) => `
+      <div class="col-md-6 col-lg-3"><div class="card-x"><div class="card-body">
+        <div class="small text-muted-2">${esc(p.name)}</div><div class="price">${esc(p.price)}</div>
+        <ul class="small text-muted-2 mb-0">${p.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>
+      </div></div></div>`).join('');
+  }
+  if (has('ph_perks')) {
+    document.getElementById('phPerks').innerHTML = String(st.ph_perks).split('\n').filter((l) => l.trim())
+      .map((l) => `<li><i class="bi bi-check2-circle text-warning me-2"></i>${esc(l.trim())}</li>`).join('');
+  }
+  phEnabled = st.ph_enabled !== false;
+  setRegion(region);
   document.querySelectorAll('[data-availability]').forEach((el) => { el.hidden = !work && !freelance; });
 
   // Nexus repo private / public
