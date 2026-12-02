@@ -102,6 +102,28 @@ section + section { border-top: 1px solid var(--line); }
 #snippetTabs .nav-link, #adminTabs .nav-link { color: var(--muted); border: 1px solid var(--line); margin: 0 .4rem .4rem 0; border-radius: 999px; padding: .3rem .9rem; font-size: .875rem; }
 #snippetTabs .nav-link.active, #adminTabs .nav-link.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
+/* On-page editor (admins only) */
+#editFab { position: fixed; right: 18px; bottom: 18px; z-index: 1045; display: flex; gap: 6px; }
+.edit-bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 1045; width: min(1100px, calc(100% - 20px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .6rem 1rem; border-radius: 14px;
+  background: rgba(15, 23, 42, .96); border: 1px solid rgba(245, 179, 1, .5); box-shadow: 0 12px 40px rgba(0, 0, 0, .5); backdrop-filter: blur(8px); }
+body.editing { padding-bottom: 90px; }
+body.editing .edit-text { outline: 1px dashed rgba(245, 179, 1, .55); outline-offset: 3px; border-radius: 4px; cursor: text; }
+body.editing .edit-text:hover, body.editing .edit-text:focus { outline-style: solid; background: rgba(245, 179, 1, .07); }
+body.editing .edit-item { position: relative; outline: 1px dashed rgba(59, 130, 246, .6); outline-offset: 3px; border-radius: .9rem; }
+#editStatus { flex: 1 1 120px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+.edit-tools { position: absolute; top: 6px; right: 10px; z-index: 6; display: flex; gap: 4px; }
+.edit-tools button { border: 1px solid #334155; background: #0f172a; color: #e2e8f0; border-radius: 8px; width: 30px; height: 30px; font-size: .85rem; line-height: 1; }
+.edit-tools button:hover { border-color: var(--accent); color: var(--accent); }
+.edit-tools button.danger:hover { border-color: #ef4444; color: #fca5a5; }
+.edit-add { display: inline-block; margin: .75rem 0 0; border: 1px dashed rgba(245, 179, 1, .6); color: var(--accent); background: transparent; border-radius: 999px; }
+.edit-add:hover { background: rgba(245, 179, 1, .1); color: var(--accent); }
+.edit-pen { display: inline-flex; align-items: center; gap: .3rem; margin: .25rem .4rem .4rem 0; padding: .15rem .55rem; font-size: .75rem;
+  border: 1px dashed rgba(59, 130, 246, .7); color: #93c5fd; background: rgba(59, 130, 246, .08); border-radius: 999px; vertical-align: middle; }
+.edit-pen:hover { background: rgba(59, 130, 246, .18); }
+.edit-toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 1050; padding: .45rem 1rem; border-radius: 999px;
+  background: #16a34a; color: #fff; font-size: .875rem; box-shadow: 0 6px 20px rgba(0, 0, 0, .4); }
+
 /* Admin */
 .admin-table td, .admin-table th { vertical-align: middle; }
 .admin-table .title-cell { max-width: 280px; }

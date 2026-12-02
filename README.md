@@ -44,6 +44,8 @@ JudielPortfolio/
 │   ├── js/
 │   │   ├── supabase-client.js
 │   │   ├── main.js
+│   │   ├── editor.js         # on-page edit mode (admins only)
+│   │   ├── content-spec.js   # editable fields, shared by editor + dashboard
 │   │   └── admin.js
 │   ├── data/fallback.json    # Offline copy of the seed content
 │   └── assets/
@@ -102,7 +104,17 @@ git push
 
 ## Managing content
 
-Sign in with the shield icon in the navbar, then go to `/admin`. Everything on the page is editable there, and only by an admin.
+Sign in with the shield icon in the navbar. You land on the page itself in **edit mode**:
+
+- Click any outlined text to change it, then press Enter or click away to save.
+- Each card has ✎ edit, ↑ ↓ move and 🗑 delete buttons, and each section has a **+ Add** button.
+- Blue ✎ chips edit lists and links (stats, packages, Facebook link, GitHub link…).
+- The edit bar has switches for Full-time, Freelance, PH pricing and Repo private.
+- **Done** leaves edit mode. The 👁 button hides all admin tools on that browser so you see exactly what visitors see; open `/?edit` (or **Edit page** in the dashboard) to bring them back.
+
+Visitors never download the editor, and every save still goes through the admin API and Supabase RLS.
+
+The dashboard at `/admin` has the same content in table form, plus drafts and the Inquiries inbox.
 
 **Site settings tab:** availability toggles (full-time and freelance), the Fiverr gig (title, price, link), hero text, About and stats, the experience heading, the Nexus case-study text and links, the private-repo toggle, UX notes, and contact details.
 

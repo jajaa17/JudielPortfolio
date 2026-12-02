@@ -20,12 +20,15 @@ async function loadItems() {
   }
 }
 
+// Marks an element as an editable item (used by the admin page editor).
+const at = (x) => `data-item="${esc(x.id)}"`;
+
 const byKind = (items, kind) => items.filter((i) => i.kind === kind).sort((a, b) => a.sort_order - b.sort_order);
 
 // ---------- Renderers ----------
 function renderModules(items) {
   document.getElementById('modulesGrid').innerHTML = items.map((m) => `
-    <div class="col-md-4"><div class="card-x"><div class="card-body">
+    <div class="col-md-4" ${at(m)}><div class="card-x"><div class="card-body">
       <h4 class="h6 mb-1">${esc(m.title)}</h4>
       <p class="small text-muted-2 mb-0">${esc(m.body)}</p>
     </div></div></div>`).join('') || emptyNote('No modules yet.');
@@ -34,7 +37,7 @@ function renderModules(items) {
 function renderFeatures(items) {
   const grid = document.getElementById('featuresGrid');
   grid.innerHTML = items.map((f) => `
-    <div class="col-md-6 col-lg-4 fade-item" data-tag="${esc(f.tag || 'Other')}">
+    <div class="col-md-6 col-lg-4 fade-item" data-tag="${esc(f.tag || 'Other')}" ${at(f)}>
       <div class="card-x"><div class="card-body">
         ${f.tag ? `<span class="badge text-bg-secondary mb-2">${esc(f.tag)}</span>` : ''}
         <h4 class="h6 mb-1">${esc(f.title)}</h4>
@@ -46,7 +49,7 @@ function renderFeatures(items) {
 
 function renderChangelog(items) {
   document.getElementById('changelogList').innerHTML = items.map((c, i) => `
-    <div class="timeline-item ${i === items.length - 1 ? 'pb-0' : ''}">
+    <div class="timeline-item ${i === items.length - 1 ? 'pb-0' : ''}" ${at(c)}>
       <div class="d-flex gap-2 align-items-baseline">
         ${c.tag ? `<span class="badge text-bg-warning">${esc(c.tag)}</span>` : ''}
         <span class="fw-semibold">${esc(c.title)}</span>
@@ -74,8 +77,8 @@ function renderFigma(items) {
 
   document.getElementById('figmaLinks').innerHTML = items
     .filter((f) => safeUrl(f.link_url))
-    .map((f) => `<a class="btn btn-sm btn-outline-light" href="${esc(safeUrl(f.link_url))}" target="_blank" rel="noopener">
-        <i class="bi bi-box-arrow-up-right me-1"></i>${esc(f.title)}</a>`)
+    .map((f) => `<div class="d-grid" ${at(f)}><a class="btn btn-sm btn-outline-light" href="${esc(safeUrl(f.link_url))}" target="_blank" rel="noopener">
+        <i class="bi bi-box-arrow-up-right me-1"></i>${esc(f.title)}</a></div>`)
     .join('');
 }
 
@@ -84,7 +87,7 @@ function renderWireframes(items) {
   grid.innerHTML = items.map((w) => {
     const src = safeUrl(w.image_url);
     return `
-    <div class="col-md-6 col-lg-4 fade-item" data-tag="${esc(w.tag || 'Other')}">
+    <div class="col-md-6 col-lg-4 fade-item" data-tag="${esc(w.tag || 'Other')}" ${at(w)}>
       <div class="card-x overflow-hidden">
         ${src ? `<img class="wire-thumb" src="${esc(src)}" alt="${esc(w.title)}" loading="lazy"
               data-wire-title="${esc(w.title)}" data-wire-note="${esc(w.body)}" tabindex="0" role="button">` : ''}
@@ -118,7 +121,7 @@ function rich(text, pClass = '') {
 
 function renderExperience(items) {
   document.getElementById('experienceList').innerHTML = items.map((x, i) => `
-    <div class="timeline-item ${i === items.length - 1 ? 'pb-0' : ''}">
+    <div class="timeline-item ${i === items.length - 1 ? 'pb-0' : ''}" ${at(x)}>
       <div class="d-flex flex-wrap justify-content-between"><h3 class="h5 mb-1">${esc(x.title)}</h3><span class="small text-muted-2">${esc(x.tag)}</span></div>
       <div class="text-muted-2">${rich(x.body, 'mb-1')}</div>
     </div>`).join('');
@@ -141,7 +144,7 @@ function renderProjects(items) {
   const featured = first ? (() => {
     const paras = rich(String(first.body || '').split('\n').filter((l) => !l.trim().startsWith('- ')).join('\n'), 'small text-muted-2');
     const bullets = rich(String(first.body || '').split('\n').filter((l) => l.trim().startsWith('- ')).join('\n'));
-    return `<div class="col-12"><div class="card-x"><div class="card-body"><div class="row g-4 align-items-center">
+    return `<div class="col-12" ${at(first)}><div class="card-x"><div class="card-body"><div class="row g-4 align-items-center">
       <div class="${bullets ? 'col-lg-7' : 'col-12'}">
         ${img(first)}
         <span class="badge text-bg-warning mb-2">Featured</span>
@@ -152,7 +155,7 @@ function renderProjects(items) {
     </div></div></div></div>`;
   })() : '';
   document.getElementById('projectsGrid').innerHTML = featured + rest.map((p) => `
-    <div class="${col}"><div class="card-x"><div class="card-body d-flex flex-column">
+    <div class="${col}" ${at(p)}><div class="card-x"><div class="card-body d-flex flex-column">
       ${img(p)}
       <h3 class="h6">${esc(p.title)}</h3>
       <div class="small text-muted-2">${rich(p.body, 'mb-2')}</div>
@@ -163,7 +166,7 @@ function renderProjects(items) {
 const SKILL_ICONS = ['bi-code-slash', 'bi-server', 'bi-vector-pen', 'bi-joystick', 'bi-stars', 'bi-tools'];
 function renderSkills(items) {
   document.getElementById('skillsGrid').innerHTML = items.map((k, i) => `
-    <div class="col-md-6 col-lg-4"><div class="card-x"><div class="card-body">
+    <div class="col-md-6 col-lg-4" ${at(k)}><div class="card-x"><div class="card-body">
       <h3 class="h6"><i class="bi ${SKILL_ICONS[i % SKILL_ICONS.length]} me-2 text-warning"></i>${esc(k.title)}</h3>
       ${chipsHtml(splitList(k.body))}
     </div></div></div>`).join('');
@@ -171,13 +174,13 @@ function renderSkills(items) {
 
 function renderEducation(items) {
   document.getElementById('educationList').innerHTML = items.map((x, i) => `
-    <div class="timeline-item ${i === items.length - 1 ? 'pb-0' : ''}"><div class="fw-semibold">${esc(x.title)}</div>
+    <div class="timeline-item ${i === items.length - 1 ? 'pb-0' : ''}" ${at(x)}><div class="fw-semibold">${esc(x.title)}</div>
       <div class="small text-muted-2">${esc([x.body, x.tag].filter(Boolean).join(' · '))}</div></div>`).join('');
 }
 
 function renderCerts(items) {
   document.getElementById('certsGrid').innerHTML = items.map((x) => `
-    <div class="col-sm-6"><div class="card-x"><div class="card-body py-3"><div class="fw-semibold small">${esc(x.title)}</div>
+    <div class="col-sm-6" ${at(x)}><div class="card-x"><div class="card-body py-3"><div class="fw-semibold small">${esc(x.title)}</div>
       <div class="small text-muted-2">${esc([x.body, x.tag].filter(Boolean).join(' · '))}</div></div></div></div>`).join('');
 }
 
@@ -297,7 +300,7 @@ function buildFilter(containerId, grid, tags) {
   box.innerHTML = unique.map((t, i) =>
     `<button type="button" class="btn btn-sm btn-outline-secondary ${i === 0 ? 'active' : ''}" data-filter="${esc(t)}" aria-pressed="${i === 0}">${esc(t)}</button>`
   ).join('');
-  box.addEventListener('click', (e) => {
+  box.onclick = (e) => { // onclick (not addEventListener) so re-renders don't stack handlers
     const btn = e.target.closest('[data-filter]');
     if (!btn) return;
     box.querySelectorAll('[data-filter]').forEach((b) => {
@@ -308,7 +311,7 @@ function buildFilter(containerId, grid, tags) {
     grid.querySelectorAll('.fade-item').forEach((card) => {
       card.classList.toggle('is-hidden', f !== 'All' && card.dataset.tag !== f);
     });
-  });
+  };
 }
 
 // ---------- Wireframe lightbox ----------
@@ -368,7 +371,7 @@ loginForm.addEventListener('submit', async (e) => {
       throw new Error(/invalid login credentials/i.test(error.message) ? 'Wrong email or password.' : `Sign-in failed: ${error.message}`);
     }
     await authFetch('/api/admin/me'); // server confirms the admin role
-    window.location.href = '/admin';
+    window.location.href = '/?edit'; // straight into on-page editing
   } catch (err) {
     if (err.status === 403) (await getSupabase()).auth.signOut();
     loginError.textContent = err.message;
@@ -382,7 +385,7 @@ loginForm.addEventListener('submit', async (e) => {
 if (location.hash === '#admin-login') bootstrap.Modal.getOrCreateInstance(loginModalEl).show();
 
 // ---------- Go ----------
-loadItems().then(({ items, settings, live }) => {
+function renderAll(items, settings, live) {
   applySettings(settings);
   const sections = { experience: renderExperience, project: renderProjects, skill: renderSkills, education: renderEducation, certification: renderCerts };
   for (const [kind, render] of Object.entries(sections)) {
@@ -394,4 +397,15 @@ loadItems().then(({ items, settings, live }) => {
   renderChangelog(byKind(items, 'changelog'));
   renderFigma(byKind(items, 'figma'));
   renderWireframes(byKind(items, 'wireframe'));
-});
+}
+
+loadItems().then(({ items, settings, live }) => renderAll(items, settings, live));
+
+// The page editor only loads for a signed-in admin (or /?edit). Visitors never download it.
+const hasSession = (() => {
+  try { return Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k)); } catch { return false; }
+})();
+const wantsEdit = new URLSearchParams(location.search).has('edit');
+if (hasSession || wantsEdit) {
+  import('./editor.js').then((m) => m.start({ renderAll, autoEdit: wantsEdit })).catch(() => {});
+}
