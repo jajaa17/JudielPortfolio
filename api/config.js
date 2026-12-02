@@ -1,5 +1,7 @@
 // GET /api/config — gives the browser the PUBLIC Supabase settings for login.
 // The anon key is designed to be public; RLS policies are what protect data.
+import { supabaseUrl } from '../lib/supabase.js';
+
 export default function handler(req, res) {
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
@@ -7,7 +9,7 @@ export default function handler(req, res) {
   }
   res.setHeader('Cache-Control', 'public, max-age=300');
   res.status(200).json({
-    url: process.env.SUPABASE_URL || null,
+    url: supabaseUrl() || null,
     anonKey: process.env.SUPABASE_ANON_KEY || null,
   });
 }
