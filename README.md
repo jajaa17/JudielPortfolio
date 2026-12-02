@@ -1,0 +1,121 @@
+# Judiel Hipolito — Portfolio
+
+Personal portfolio and **Nexus Reforged** case study for Judiel Angelico B. Hipolito, a front-end developer, UI/UX designer and game programmer.
+
+**Live:** `https://<your-project>.vercel.app` · **Résumé:** [`public/assets/resume`](public/assets/resume/Judiel_Hipolito_Resume.pdf)
+
+| Layer | Tech |
+|---|---|
+| Front end | HTML, Bootstrap 5.3, Bootstrap Icons, vanilla JS modules (no build step) |
+| Back end | Node.js serverless functions on Vercel (`/api`) |
+| Database & auth | Supabase (PostgreSQL, Auth, Row Level Security) |
+| Hosting | Vercel, auto-deployed from GitHub |
+
+## Features
+
+- **Nexus Reforged case study:** live-site link, a clearly marked *private repository* link, the architecture, and a feature list you can filter
+- **Design & wireframes:** an embedded Figma file plus a low-fi → high-fi gallery with a lightbox and UX notes
+- **Admin-only CMS** at `/admin`: create, edit, reorder, publish/unpublish and delete showcase items
+- **Security in layers:** UI gate → Node API checks the admin role → Supabase RLS blocks writes from anyone who isn't an admin. No service-role key is used anywhere.
+- **Fallback content:** if Supabase is paused or unreachable, the page loads `public/data/fallback.json` so recruiters never see an empty page
+
+## Folder structure
+
+```
+JudielPortfolio/
+├── api/                      # Vercel Node.js functions (each file = one route)
+│   ├── config.js             # GET  /api/config       → public Supabase URL + anon key
+│   ├── items.js              # GET  /api/items        → published items (edge-cached 60s)
+│   └── admin/
+│       ├── me.js             # GET  /api/admin/me     → 200 only for admins
+│       └── items.js          # GET/POST/PUT/DELETE/PATCH (admin CRUD + reorder)
+├── lib/                      # Shared server code (not routes)
+│   ├── supabase.js           # clients + requireAdmin()
+│   └── validate.js           # input validation, https-only links
+├── public/                   # Static site (Vercel output directory)
+│   ├── index.html            # Portfolio + case study + login modal
+│   ├── admin.html            # Admin dashboard
+│   ├── css/styles.css
+│   ├── js/
+│   │   ├── supabase-client.js
+│   │   ├── main.js
+│   │   └── admin.js
+│   ├── data/fallback.json    # Offline copy of the seed content
+│   └── assets/
+│       ├── resume/           # Judiel_Hipolito_Resume.pdf
+│       ├── wireframes/       # Low-fi / high-fi exports
+│       ├── screenshots/      # Nexus Reforged screenshots
+│       └── img/favicon.svg
+├── supabase/schema.sql       # Tables, RLS policies, seed data
+├── .env.example
+├── .gitignore
+├── package.json
+└── vercel.json               # output dir, clean URLs, headers, keep-alive cron
+```
+
+## Setup
+
+### 1. Supabase
+1. Create a project at [supabase.com](https://supabase.com) (the free plan allows 2 active projects).
+2. **SQL Editor → New query** → paste `supabase/schema.sql` → **Run**.
+3. **Authentication → Sign In / Providers → Email**: turn **off** "Allow new users to sign up". Only you should have an account.
+4. **Authentication → Users → Add user → Create new user**: enter your email and a strong password, and tick *Auto Confirm User*.
+5. Make yourself admin (SQL Editor):
+   ```sql
+   insert into public.admins (user_id)
+   select id from auth.users where email = 'judielhipolito@gmail.com';
+   ```
+6. **Project Settings → API**: copy the **Project URL** and the **anon public** key.
+
+### 2. Run locally
+```bash
+npm install
+npm i -g vercel          # once
+cp .env.example .env.local   # paste your URL + anon key
+vercel dev               # http://localhost:3000
+```
+`vercel dev` runs the `/api` functions and the static site together, the same way production does.
+
+### 3. Push to GitHub
+```bash
+git add .
+git commit -m "Describe your change"
+git push
+```
+
+### 4. Deploy on Vercel
+1. [vercel.com/new](https://vercel.com/new) → import `jajaa17/JudielPortfolio`.
+2. Framework preset: **Other**. Leave the build command empty. The output directory comes from `vercel.json`.
+3. **Environment Variables**: add `SUPABASE_URL` and `SUPABASE_ANON_KEY` for Production, Preview and Development.
+4. Deploy. From then on, every push to `main` redeploys automatically.
+5. Back in Supabase: **Authentication → URL Configuration** → set **Site URL** to your Vercel URL.
+
+## Managing content
+
+Sign in with the shield icon in the navbar, then go to `/admin`.
+
+| Kind | Shows up in | Tips |
+|---|---|---|
+| `feature` | Case study → Features | `tag` becomes a filter chip (Security, UI/UX…) |
+| `module` | Case study → Core modules | |
+| `changelog` | Case study → Changelog | Put the version in `tag` (v1.2) |
+| `wireframe` | Design → Wireframes | `image_url` = `/assets/wireframes/x.png`, `tag` = Low-fi / High-fi |
+| `figma` | Design → Figma embed | `link_url` = Figma share link; the first one is embedded |
+
+Wireframes and screenshots go in `public/assets/…` and are committed to GitHub. That keeps them off Supabase Storage and bandwidth, so they don't count against the free-plan limits.
+
+## Free-tier notes
+
+- **Supabase** pauses free projects after a week without activity. The daily Vercel cron in `vercel.json` sends one request a day to keep the project awake, and the fallback JSON covers the rare case when it still pauses.
+- **Vercel Hobby** is for personal, non-commercial use. A portfolio fits that.
+- `/api/items` is edge-cached for 60 seconds, so traffic spikes barely reach Supabase.
+
+## Security checklist
+
+- [x] Public sign-ups disabled in Supabase
+- [x] `admins` table has no write policies (only the SQL Editor can add admins)
+- [x] RLS on every table; anonymous visitors can only read published rows
+- [x] API verifies the token with Supabase Auth and checks `is_admin()` before any write
+- [x] Writes run as the signed-in user, so RLS applies on the server too
+- [x] Links are limited to `https://` or site-relative paths; all output is HTML-escaped
+- [x] `.env*` is git-ignored; only the public anon key is ever sent to the browser

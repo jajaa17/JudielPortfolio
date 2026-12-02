@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="sans-serif" font-size="14">
+  <rect width="800" height="500" fill="#f4f4f5"/>
+  <!-- navbar -->
+  <rect x="0" y="0" width="800" height="48" fill="#d4d4d8"/>
+  <rect x="20" y="14" width="110" height="20" rx="3" fill="#a1a1aa"/>
+  <g fill="#a1a1aa"><rect x="430" y="18" width="60" height="12"/><rect x="505" y="18" width="60" height="12"/><rect x="580" y="18" width="60" height="12"/></g>
+  <rect x="680" y="10" width="100" height="28" rx="4" fill="none" stroke="#71717a" stroke-width="2"/>
+  <text x="702" y="29" fill="#52525b">Sign in</text>
+  <!-- hero -->
+  <rect x="60" y="100" width="420" height="34" fill="#a1a1aa"/>
+  <rect x="60" y="148" width="300" height="16" fill="#d4d4d8"/>
+  <rect x="60" y="174" width="340" height="16" fill="#d4d4d8"/>
+  <rect x="60" y="220" width="150" height="44" rx="6" fill="#52525b"/>
+  <text x="96" y="248" fill="#fff">Join Now</text>
+  <rect x="226" y="220" width="130" height="44" rx="6" fill="none" stroke="#52525b" stroke-width="2"/>
+  <rect x="520" y="96" width="230" height="170" fill="#e4e4e7" stroke="#a1a1aa" stroke-dasharray="6 4"/>
+  <line x1="520" y1="96" x2="750" y2="266" stroke="#a1a1aa"/><line x1="750" y1="96" x2="520" y2="266" stroke="#a1a1aa"/>
+  <text x="590" y="290" fill="#71717a">Trailer video</text>
+  <!-- cards -->
+  <g fill="#fff" stroke="#a1a1aa"><rect x="60" y="330" width="210" height="130" rx="6"/><rect x="295" y="330" width="210" height="130" rx="6"/><rect x="530" y="330" width="210" height="130" rx="6"/></g>
+  <g fill="#d4d4d8"><rect x="80" y="350" width="120" height="14"/><rect x="315" y="350" width="120" height="14"/><rect x="550" y="350" width="120" height="14"/></g>
+  <text x="60" y="490" fill="#71717a" font-size="12">Low-fi · Home · desktop</text>
+</svg>

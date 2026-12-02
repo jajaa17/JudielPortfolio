@@ -1,0 +1,17 @@
+{
+  "name": "judiel-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio and NexusReforged case study — Bootstrap, Node.js (Vercel functions), Supabase",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "check": "node --check lib/supabase.js && node --check lib/validate.js && node --check api/config.js && node --check api/items.js && node --check api/admin/me.js && node --check api/admin/items.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  }
+}

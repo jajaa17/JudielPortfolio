@@ -1,0 +1,154 @@
+{
+  "items": [
+    {
+      "id": "fallback-0",
+      "kind": "feature",
+      "title": "Operation lifecycle",
+      "body": "Curators submit ops, admins approve, then a no-ping Discord teaser goes out. Slot-ins stay closed until an admin announces, so nobody gets pinged by accident.",
+      "tag": "Workflow",
+      "image_url": null,
+      "link_url": null,
+      "sort_order": 10
+    },
+    {
+      "id": "fallback-1",
+      "kind": "feature",
+      "title": "Role-based access",
+      "body": "Six user roles with server-side checks and approval workflows. Supabase RLS decides what each role can read and change; the UI only mirrors it.",
+      "tag": "Security",
+      "image_url": null,
+      "link_url": null,
+      "sort_order": 20
+    },
+    {
+      "id": "fallback-2",
+      "kind": "feature",
+      "title": "Secure sign-in",
+      "body": "bcrypt password hashing, JWT sessions, rate limiting and optional 2FA.",
+      "tag": "Security",
+      "image_url": null,
+      "link_url": null,
+      "sort_order": 30
+    },
+    {
+      "id": "fallback-3",
+      "kind": "feature",
+      "title": "Slotting & private intel",
+      "body": "Players slot into enabled fireteams. The server password is only shown to players slotted into that op.",
+      "tag": "Security",
+      "image_url": null,
+      "link_url": null,
+      "sort_order": 40
+    },
+    {
+      "id": "fallback-4",
+      "kind": "feature",
+      "title": "Discord automation",
+      "body": "Teaser, announce, reminder and operation-complete posts via webhooks, with scheduled reminders from Supabase cron jobs.",
+      "tag": "Integrations",
+      "image_url": null,
+      "link_url": null,
+      "sort_order": 50
+    },
+    {
+      "id": "fallback-5",
+      "kind": "feature",
+      "title": "Notifications & export",
+      "body": "Email notifications over SMTP; roster export to CSV and Google Sheets for S2 admins.",
+      "tag": "Integrations",
+      "image_url": null,
+      "link_url": null,
+      "sort_order": 60
+    },
+    {
+      "id": "fallback-6",
+      "kind": "feature",
+      "title": "Nightly encrypted backups",
+      "body": "GitHub Actions dumps and encrypts the database every night.",
+      "tag": "DevOps",
+      "image_url": null,
+      "link_url": null,
+      "sort_order": 70
+    },
+    {
+      "id": "fallback-7",
+      "kind": "feature",
+      "title": "Mobile-first UI",
+      "body": "Bootstrap 5 layouts built mobile-first and kept lightweight so pages load fast on phones.",
+      "tag": "UI/UX",
+      "image_url": null,
+      "link_url": null,
+      "sort_order": 80
+    },
+    {
+      "id": "fallback-8",
+      "kind": "module",
+      "title": "Event calendar & ops",
+      "body": "Event calendar with operation and training sign-ups: create, approve, announce, cancel and complete.",
+      "tag": null,
+      "image_url": null,
+      "link_url": null,
+      "sort_order": 10
+    },
+    {
+      "id": "fallback-9",
+      "kind": "module",
+      "title": "Member profiles",
+      "body": "Profiles, approval queue for new sign-ups and role management.",
+      "tag": null,
+      "image_url": null,
+      "link_url": null,
+      "sort_order": 20
+    },
+    {
+      "id": "fallback-10",
+      "kind": "module",
+      "title": "Roster & leaderboard",
+      "body": "Unit roster, billets org chart and a leaderboard.",
+      "tag": null,
+      "image_url": null,
+      "link_url": null,
+      "sort_order": 30
+    },
+    {
+      "id": "fallback-11",
+      "kind": "changelog",
+      "title": "Initial launch",
+      "body": "Ops, trainings, slotting and Discord announcements live for the unit.",
+      "tag": "v1.0",
+      "image_url": null,
+      "link_url": null,
+      "sort_order": 10
+    },
+    {
+      "id": "fallback-12",
+      "kind": "wireframe",
+      "title": "Home — low fidelity",
+      "body": "Hero first: unit name, one primary CTA (Join Now) and sign-in. Everything else sits below the fold.",
+      "tag": "Low-fi",
+      "image_url": "/assets/wireframes/home-lofi.svg",
+      "link_url": null,
+      "sort_order": 10
+    },
+    {
+      "id": "fallback-13",
+      "kind": "wireframe",
+      "title": "Home — high fidelity",
+      "body": "Same structure with the unit theme applied. Contrast checked against WCAG AA; CTA keeps the strongest colour.",
+      "tag": "High-fi",
+      "image_url": "/assets/wireframes/home-hifi.svg",
+      "link_url": null,
+      "sort_order": 20
+    },
+    {
+      "id": "fallback-14",
+      "kind": "figma",
+      "title": "NexusReforged UI kit",
+      "body": "Paste your Figma share link in /admin to embed the file here.",
+      "tag": "Figma",
+      "image_url": null,
+      "link_url": null,
+      "sort_order": 10
+    }
+  ]
+}
