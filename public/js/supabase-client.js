@@ -7,7 +7,7 @@ export function getSupabase() {
   clientPromise ??= (async () => {
     const [{ createClient }, cfg] = await Promise.all([
       import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'),
-      fetch('/api/config').then((r) => r.json()),
+      fetch('/api/config', { cache: 'no-store' }).then((r) => r.json()), // never use a stale copy
     ]);
     if (!cfg.url || !cfg.anonKey) throw new Error('Supabase is not configured on the server.');
     return createClient(cfg.url, cfg.anonKey);
