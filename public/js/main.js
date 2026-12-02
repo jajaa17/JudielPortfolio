@@ -363,7 +363,10 @@ loginForm.addEventListener('submit', async (e) => {
       email: document.getElementById('loginEmail').value.trim(),
       password: document.getElementById('loginPassword').value,
     });
-    if (error) throw new Error('Wrong email or password.');
+    if (error) {
+      // Show the real reason for anything other than a plain wrong password (e.g. a bad API key)
+      throw new Error(/invalid login credentials/i.test(error.message) ? 'Wrong email or password.' : `Sign-in failed: ${error.message}`);
+    }
     await authFetch('/api/admin/me'); // server confirms the admin role
     window.location.href = '/admin';
   } catch (err) {
