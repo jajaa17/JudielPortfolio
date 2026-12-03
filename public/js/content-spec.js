@@ -40,6 +40,10 @@ export const SETTINGS_FORM = [
     ['ph_maintenance', 'text', 'Maintenance price'],
     ['intl_note', 'area', 'Note for international clients'],
   ]],
+  ['Seasonal', [
+    ['christmas_theme', 'bool', 'Christmas theme', 'Snow, lights, trees, a Santa greeting, elves and reindeer. Only shows December 1–25 (PH time), then switches itself off.'],
+    ['christmas_message', 'text', 'Santa’s greeting'],
+  ]],
   ['Hero', [
     ['hero_eyebrow', 'text', 'Eyebrow'],
     ['hero_title', 'area', 'Title', 'New line = line break.'],

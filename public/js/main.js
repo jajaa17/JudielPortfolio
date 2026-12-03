@@ -249,6 +249,13 @@ function applySettings(st) {
   }
   phEnabled = st.ph_enabled !== false;
   setRegion(region);
+
+  // Christmas theme: admin toggle + December 1–25 only (the module checks the date).
+  if (st.christmas_theme === true) {
+    import('./christmas.js').then((x) => (x.inSeason() ? x.enable(st) : x.disable())).catch(() => {});
+  } else if (document.getElementById('xmas-style')) {
+    import('./christmas.js').then((x) => x.disable());
+  }
   document.querySelectorAll('[data-availability]').forEach((el) => { el.hidden = !work && !freelance; });
 
   // Nexus repo private / public

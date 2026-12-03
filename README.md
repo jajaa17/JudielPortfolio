@@ -45,6 +45,7 @@ JudielPortfolio/
 │   │   ├── supabase-client.js
 │   │   ├── main.js
 │   │   ├── editor.js         # on-page edit mode (admins only)
+│   │   ├── christmas.js      # seasonal theme (Dec 1–25 only)
 │   │   ├── content-spec.js   # editable fields, shared by editor + dashboard
 │   │   └── admin.js
 │   ├── data/fallback.json    # Offline copy of the seed content
@@ -136,6 +137,12 @@ The dashboard at `/admin` has the same content in table form, plus drafts and th
 Changes show on the public page within about a minute (edge cache).
 
 Wireframes and screenshots go in `public/assets/…` and are committed to GitHub. That keeps them off Supabase Storage and bandwidth, so they don't count against the free-plan limits.
+
+## Seasonal: Christmas theme
+
+Switch **Christmas** on in the edit bar (or *Site settings → Seasonal*). It adds falling snow (visitors can turn it off), string lights, decorated trees, a Santa greeting that pops up once per visit, elves peeking from the edges and reindeer in the backgrounds. Every illustration is an original inline SVG, so there's nothing extra to download.
+
+It only shows **December 1–25 (Philippine time)** and switches itself off on December 26. Leave the toggle on and it comes back next December. The code (`public/js/christmas.js`) only loads while the theme is active, and it respects "reduce motion".
 
 ## Freelance: services, regions and the /hire form
 

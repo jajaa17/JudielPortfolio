@@ -25,6 +25,7 @@ const TOGGLES = [
   ['open_to_freelance', 'Freelance'],
   ['ph_enabled', 'PH pricing'],
   ['nexus_repo_private', 'Repo private'],
+  ['christmas_theme', 'Christmas'],
 ];
 
 const state = { items: [], settings: {}, defaults: {}, editing: false, renderAll: null };
@@ -231,7 +232,7 @@ function decorate() {
   document.querySelectorAll('main [data-href]').forEach((el) => addPen(el, el.dataset.href, 'link'));
 
   // Sync the toggle switches
-  for (const [key] of TOGGLES) $(`#tg-${key}`).checked = state.settings[key] !== false;
+  for (const [key] of TOGGLES) $(`#tg-${key}`).checked = key === 'christmas_theme' ? state.settings[key] === true : state.settings[key] !== false;
 }
 
 function addPen(el, key, kind = 'field') {
